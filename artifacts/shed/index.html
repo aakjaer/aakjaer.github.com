@@ -108,12 +108,19 @@ body.guiding #qstart{display:none!important}
 @media (prefers-reduced-motion:reduce){#app,#panel,#panel.collapsed{transition:none}}
 .primary{background:var(--accent)!important;color:var(--accent-ink)!important;border-color:var(--accent)!important}
 #guideBtn{font:inherit;font-weight:600;font-size:15px;border:1px solid var(--accent);border-radius:999px;padding:8px 16px;cursor:pointer;margin-top:14px}
-#guide{position:absolute;left:14px;bottom:14px;width:min(410px,calc(100% - 28px));max-height:calc(100% - 80px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px 14px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+#guide{position:absolute;left:14px;bottom:14px;width:min(410px,calc(100% - 28px));max-height:calc(100% - 80px);overflow:hidden;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px 14px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
 .g-top{display:flex;gap:12px;align-items:center}
 .g-num{flex:none;width:46px;height:46px;border-radius:50%;border:2px solid var(--accent);display:grid;place-items:center;font-family:"Barlow Semi Condensed","Barlow",system-ui,sans-serif;font-weight:600;font-size:24px;color:var(--accent)}
 .g-of{color:var(--muted);font-size:13px}
 #gTitle{font-family:"Barlow Semi Condensed","Barlow",system-ui,sans-serif;font-weight:600;font-size:21px;line-height:1.15;margin:0}
-#gClose{margin-left:auto;align-self:flex-start;background:none;border:0;color:var(--muted);font-size:18px;cursor:pointer;padding:2px 4px}
+#gMin{margin-left:auto;align-self:flex-start;background:none;border:0;color:var(--muted);cursor:pointer;padding:2px 4px;line-height:0}
+#gMin svg{width:20px;height:20px;transition:transform .2s}
+#guide.min #gMin svg{transform:rotate(180deg)}
+#gBody{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}
+#guide[hidden]{display:none}
+#guide.min #gBody{display:none}
+#guide.min .g-nav{margin-top:12px}
+#gClose{align-self:flex-start;background:none;border:0;color:var(--muted);font-size:18px;cursor:pointer;padding:2px 4px}
 #gText{margin:12px 0 10px}
 .g-h{font-family:"Barlow Semi Condensed","Barlow",system-ui,sans-serif;font-weight:600;font-size:14px;margin:8px 0 5px}
 .chips{display:flex;flex-wrap:wrap;gap:5px}
@@ -131,6 +138,10 @@ body.guiding .hint{display:none}
   #app,#app.pc{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
   #stage{order:1}
   #panel{order:2;width:auto;border-right:0;border-top:1px solid var(--line);max-height:46vh;padding:16px;gap:16px;transition:max-height .32s cubic-bezier(.4,0,.2,1),padding .32s cubic-bezier(.4,0,.2,1),opacity .32s,visibility 0s}
+  #guide{left:8px;right:8px;bottom:8px;width:auto;max-height:55%;padding:12px 14px 12px}
+  #guide .g-num{width:38px;height:38px;font-size:20px}
+  #gTitle{font-size:18px}
+  #guide.min .g-nav{margin-top:10px}
   #qstart{width:36px;padding:0}
   #qstart svg{display:block}
   #qstart .ql{display:none}
@@ -183,11 +194,13 @@ body.guiding .hint{display:none}
     </div>
     <div id="info" hidden></div>
     <section id="guide" hidden aria-live="polite" aria-label="Byggevejledning">
-      <div class="g-top"><span class="g-num" id="gNum">1</span><div><div class="g-of" id="gOf"></div><h2 id="gTitle"></h2></div><button id="gClose" type="button" aria-label="Luk vejledningen">✕</button></div>
+      <div class="g-top"><span class="g-num" id="gNum">1</span><div><div class="g-of" id="gOf"></div><h2 id="gTitle"></h2></div><button id="gMin" type="button" aria-expanded="true" aria-controls="gBody" aria-label="Minimér vejledningen" title="Minimér vejledningen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button id="gClose" type="button" aria-label="Luk vejledningen">✕</button></div>
+      <div id="gBody">
       <p id="gText"></p>
       <div id="gParts"></div>
       <p id="gNote" class="g-note"></p>
       <div class="g-prog" id="gProg"></div>
+      </div>
       <div class="g-nav"><button id="gPrev" type="button">Forrige</button><button id="gNext" type="button" class="primary">Næste</button></div>
     </section>
     <div class="hint">Træk for at dreje, højreklik og træk for at panorere, scroll for at zoome.</div>
@@ -964,6 +977,13 @@ document.getElementById('qstart').addEventListener('click',startGuide);
   dlg.addEventListener('click',e=>{ if(e.target===dlg) dlg.close(); });
 })();
 document.getElementById('gClose').addEventListener('click',endGuide);
+const gMin=document.getElementById('gMin');
+gMin.addEventListener('click',()=>{
+  const min=guide.classList.toggle('min');
+  gMin.setAttribute('aria-expanded',String(!min));
+  const lbl=min?'Vis hele vejledningen':'Minimér vejledningen';
+  gMin.setAttribute('aria-label',lbl); gMin.title=lbl;
+});
 document.getElementById('gPrev').addEventListener('click',()=>{ if(gi>0){ gi--; renderStep(); } });
 document.getElementById('gNext').addEventListener('click',()=>{ if(gi<STEPS.length-1){ gi++; renderStep(); } else endGuide(); });
 document.addEventListener('keydown',e=>{
