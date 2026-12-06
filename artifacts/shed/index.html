@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="da">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Model af skurtaget</title>
+<title>Shed roof model</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -43,6 +43,11 @@ h1{font-family:"Barlow Semi Condensed","Barlow",system-ui,sans-serif;font-weight
 #layerbox[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
 #layerbox[open] summary{margin-bottom:14px}
 #layerbox .note{margin-top:22px}
+.langrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.langrow>span{font-family:"Barlow Semi Condensed","Barlow",system-ui,sans-serif;font-weight:600;font-size:15px}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;padding:2px}
+.seg button{font:inherit;font-size:13px;border:0;background:transparent;color:var(--ink);border-radius:999px;padding:4px 12px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
 ul{list-style:none;margin:0;padding:0}
 li label{display:flex;align-items:center;gap:10px;padding:4px 0;cursor:pointer}
 input[type=checkbox]{appearance:none;-webkit-appearance:none;width:18px;height:18px;border:1.5px solid var(--muted);border-radius:4px;margin:0;display:grid;place-content:center;flex:none;background:transparent;cursor:pointer}
@@ -154,64 +159,65 @@ body.guiding .hint{display:none}
 </head>
 <body>
 <div id="app">
-  <aside id="panel" aria-label="Lag">
+  <aside id="panel" aria-label="Layers">
     <header>
-      <h1>Model af skurtaget</h1>
-      <p class="sub">Skur på 356 × 270 cm med seks spær 45×195 i faldretningen, 53,1 cm c/c og en hældning på ≈1,7°.</p>
-      <button id="guideBtn" class="primary" type="button">Start byggevejledning</button>
+      <h1>Shed roof model</h1>
+      <p class="sub">Shed of 356 × 270 cm with six 45×195 joists running with the fall, 53.1 cm centres and a pitch of ≈1.7°.</p>
+      <button id="guideBtn" class="primary" type="button">Start build guide</button>
     </header>
     <div class="explode">
-      <div class="row"><label for="ex">Adskil lagene</label><output id="exv" for="ex">0 %</output></div>
+      <div class="row"><label for="ex">Separate the layers</label><output id="exv" for="ex">0 %</output></div>
       <input type="range" id="ex" min="0" max="100" value="0">
-      <div class="ends"><span>Samlet</span><span>Adskilt</span></div>
+      <div class="ends"><span>Assembled</span><span>Exploded</span></div>
       <div class="presets">
-        <button data-preset="std">Standard</button>
-        <button data-preset="all">Alt</button>
-        <button data-preset="structure">Konstruktion</button>
-        <button data-preset="roof">Tagopbygning</button>
-        <button data-preset="walls">Vægge og kanter</button>
+        <button data-preset="std">Default</button>
+        <button data-preset="all">All</button>
+        <button data-preset="structure">Structure</button>
+        <button data-preset="roof">Roof build-up</button>
+        <button data-preset="walls">Walls and edges</button>
         <button data-preset="vent">Ventilation</button>
       </div>
     </div>
     <details id="layerbox">
-    <summary>Lag</summary>
+    <summary>Layers</summary>
     <div id="layers"></div>
-    <p class="note">Bygget ud fra vores mål. Terrænet er tegnet vandret, selvom det stiger ca. 7 cm mod den lave ende, og affaldsskærmens placering er anslået. Hold musen over eller tryk på en del for at se, hvad den er.</p>
+    <p class="note">Built from our measurements. The ground is drawn level, although it rises about 7 cm towards the low end, and the position of the bin screen is estimated. Hover over or tap a part to see what it is.</p>
+    <div class="langrow" role="group" aria-labelledby="langLbl"><span id="langLbl">Language</span><div class="seg"><button type="button" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="da" aria-pressed="false">Dansk</button></div></div>
     </details>
   </aside>
   <main id="stage">
-    <canvas id="c" aria-label="3D-model af skuret"></canvas>
-    <button id="ptoggle" aria-expanded="true" aria-controls="panel" aria-label="Skjul lag" title="Skjul lag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><line x1="9" y1="4" x2="9" y2="20"/><path class="chev" d="M15.5 9.5 13 12l2.5 2.5"/></svg></button>
-    <button id="shopBtn" type="button" aria-label="Indkøbsliste" title="Indkøbsliste" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.2l2.1 10.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1L20.5 8H6.2"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg></button>
-    <button id="qstart" type="button" aria-label="Start byggevejledning" title="Start byggevejledning"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg><span class="ql">Start byggevejledning</span></button>
-    <div class="views" role="group" aria-label="Kameravinkler">
-      <button data-view="iso">Overblik</button>
-      <button data-view="door">Dørside</button>
-      <button data-view="back">Bagside</button>
-      <button data-view="low">Lav ende</button>
-      <button data-view="high">Høj ende</button>
-      <button data-view="top">Oppefra</button>
+    <canvas id="c" aria-label="3D model of the shed"></canvas>
+    <button id="ptoggle" aria-expanded="true" aria-controls="panel" aria-label="Hide layers" title="Hide layers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><line x1="9" y1="4" x2="9" y2="20"/><path class="chev" d="M15.5 9.5 13 12l2.5 2.5"/></svg></button>
+    <button id="shopBtn" type="button" aria-label="Shopping list" title="Shopping list" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.2l2.1 10.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1L20.5 8H6.2"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg></button>
+    <button id="qstart" type="button" aria-label="Start build guide" title="Start build guide"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg><span class="ql">Start build guide</span></button>
+    <div class="views" role="group" aria-label="Camera angles">
+      <button data-view="iso">Overview</button>
+      <button data-view="door">Door side</button>
+      <button data-view="back">Back</button>
+      <button data-view="low">Low end</button>
+      <button data-view="high">High end</button>
+      <button data-view="top">Top</button>
     </div>
     <div id="info" hidden></div>
-    <section id="guide" hidden aria-live="polite" aria-label="Byggevejledning">
-      <div class="g-top"><span class="g-num" id="gNum">1</span><div><div class="g-of" id="gOf"></div><h2 id="gTitle"></h2></div><button id="gMin" type="button" aria-expanded="true" aria-controls="gBody" aria-label="Minimér vejledningen" title="Minimér vejledningen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button id="gClose" type="button" aria-label="Luk vejledningen">✕</button></div>
+    <section id="guide" hidden aria-live="polite" aria-label="Build guide">
+      <div class="g-top"><span class="g-num" id="gNum">1</span><div><div class="g-of" id="gOf"></div><h2 id="gTitle"></h2></div><button id="gMin" type="button" aria-expanded="true" aria-controls="gBody" aria-label="Minimise the guide" title="Minimise the guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button id="gClose" type="button" aria-label="Close the guide">✕</button></div>
       <div id="gBody">
       <p id="gText"></p>
       <div id="gParts"></div>
       <p id="gNote" class="g-note"></p>
       <div class="g-prog" id="gProg"></div>
       </div>
-      <div class="g-nav"><button id="gPrev" type="button">Forrige</button><button id="gNext" type="button" class="primary">Næste</button></div>
+      <div class="g-nav"><button id="gPrev" type="button">Previous</button><button id="gNext" type="button" class="primary">Next</button></div>
     </section>
-    <div class="hint">Træk for at dreje, højreklik og træk for at panorere, scroll for at zoome.</div>
+    <div class="hint">Drag to rotate, right-click and drag to pan, scroll to zoom.</div>
   </main>
   <dialog id="shop" aria-labelledby="shopTitle">
     <div class="s-head">
       <div>
-        <h2 id="shopTitle">Indkøbsliste</h2>
-        <p>Priser fra 10-4.dk, set 19. november 2026, før mængderabat. Mængder er mine overslag ud fra modellen, med lidt spild. Tjek dem, før du bestiller.</p>
+        <h2 id="shopTitle">Shopping list</h2>
+        <p>Prices from 10-4.dk, checked 19 November 2026, before volume discounts. Quantities are my estimates from the model, with a little waste. Check them before you order.</p>
       </div>
-      <button id="shopClose" type="button" aria-label="Luk indkøbsliste">✕</button>
+      <button id="shopClose" type="button" aria-label="Close shopping list">✕</button>
     </div>
     <div class="s-body" id="shopBody"></div>
   </dialog>
@@ -221,6 +227,11 @@ body.guiding .hint{display:none}
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 (function(){
+// ---------- language ----------
+const DA={"Shed roof model":"Model af skurtaget","Shed of 356 × 270 cm with six 45×195 joists running with the fall, 53.1 cm centres and a pitch of ≈1.7°.":"Skur på 356 × 270 cm med seks spær 45×195 i faldretningen, 53,1 cm c/c og en hældning på ≈1,7°.","Start build guide":"Start byggevejledning","Separate the layers":"Adskil lagene","Assembled":"Samlet","Exploded":"Adskilt","Default":"Standard","All":"Alt","Structure":"Konstruktion","Roof build-up":"Tagopbygning","Walls and edges":"Vægge og kanter","Ventilation":"Ventilation","Layers":"Lag","Built from our measurements. The ground is drawn level, although it rises about 7 cm towards the low end, and the position of the bin screen is estimated. Hover over or tap a part to see what it is.":"Bygget ud fra vores mål. Terrænet er tegnet vandret, selvom det stiger ca. 7 cm mod den lave ende, og affaldsskærmens placering er anslået. Hold musen over eller tryk på en del for at se, hvad den er.","Overview":"Overblik","Door side":"Dørside","Back":"Bagside","Low end":"Lav ende","High end":"Høj ende","Top":"Oppefra","Previous":"Forrige","Next":"Næste","Finish":"Afslut","Drag to rotate, right-click and drag to pan, scroll to zoom.":"Træk for at dreje, højreklik og træk for at panorere, scroll for at zoome.","Shopping list":"Indkøbsliste","Prices from 10-4.dk, checked 19 November 2026, before volume discounts. Quantities are my estimates from the model, with a little waste. Check them before you order.":"Priser fra 10-4.dk, set 19. november 2026, før mængderabat. Mængder er mine overslag ud fra modellen, med lidt spild. Tjek dem, før du bestiller.","3D model of the shed":"3D-model af skuret","Hide layers":"Skjul lag","Show layers":"Vis lag","Camera angles":"Kameravinkler","Build guide":"Byggevejledning","Minimise the guide":"Minimér vejledningen","Show the full guide":"Vis hele vejledningen","Close the guide":"Luk vejledningen","Close shopping list":"Luk indkøbsliste","You need":"Du skal bruge","Tools":"Værktøj","Posts, rails and old wall plates":"Stolper, løsholter og gamle remme","Board-on-board cladding":"1 på 2-beklædning","Bin screen (estimated)":"Affaldsskærm (anslået)","New wall plates and header":"Nye remme og overligger","Infill studs":"Udfyldningsstolper","Joists 45×195":"Spær 45×195","Fly rafters and blocking":"Kantspær og klodser","Brackets and straps":"Beslag og hulbånd","Ceiling boards":"Loftbrædder","Insulation 100 mm":"Isolering 100 mm","OSB deck 18 mm":"OSB-underlag 18 mm","Drip edge, low end":"Fodblik, lav ende","45° edge trims, sides":"Kantprofiler 45°, sider","45° edge trim, high end":"Kantprofil 45°, høj ende","Roofing felt, 1 layer":"Tagpap, 1 lag","Sealant bead":"Tætningsfuge","Frieze: OSB and battens":"Frise: OSB og lægter","Frieze boards":"Frisebrædder","Fascia and bargeboards":"Sternbrædder og vindskeder","Soffit":"Underbeklædning","Door and frame":"Dør og karm","Gutter and downpipe":"Tagrende og nedløb","Roof vents and eaves baffles":"Tagventilation og vindplader","Extractor fan and fresh-air vent":"Udsugning og friskluftrist","Airflow (arrows)":"Luftstrøm (pile)","Gutter brackets and pipe clips":"Rendejern og rørholdere","Ground":"Terræn","Existing":"Eksisterende","New structure":"Ny konstruktion","Surroundings":"Omgivelser","Drawn level here":"Tegnet vandret her","Existing post":"Eksisterende stolpe","≈10 × 10 cm, about 190 cm up to the old wall plate":"≈10 × 10 cm, ca. 190 cm op til den gamle rem","Existing rail":"Eksisterende løsholt","Rail halfway up the wall frame":"Løsholt midt i vægrammen","Existing wall plate":"Eksisterende rem","≈10 × 10 cm, top about 200 cm above the ground at the high end":"≈10 × 10 cm, overkant ca. 200 cm over terræn i den høje ende","Cut at the door; the stub stays on the post":"Skæres ved døren; stumpen bliver på stolpen","Stub of old wall plate":"Stump af gammel rem","The corner stub is kept above the post":"Hjørnestumpen bevares over stolpen","Existing cladding":"Eksisterende beklædning","Board-on-board, 2 × 22 mm, up to the top of the old wall plate":"1 på 2, 2 × 22 mm, op til overkant af den gamle rem","Bin screen":"Affaldsskærm","Position estimated from the photos; the top is fixed to the new outer joist":"Placering anslået ud fra billederne; toppen fastgøres til det nye yderste spær","New wall plate, low end":"Ny rem, lav ende","4×4\", about 310 cm, runs out under the fly rafters":"4×4\", ca. 310 cm, går ud under kantspærene","New wall plate, high end, lower":"Ny rem, høj ende, nederste","4×4\", about 260 cm, butts against the header over the door":"4×4\", ca. 260 cm, støder op mod overliggeren over døren","New wall plate, high end, upper":"Ny rem, høj ende, øverste","4×4\", about 310 cm, carries the fly rafters":"4×4\", ca. 310 cm, bærer kantspærene","New header over the door":"Ny overligger over døren","4×4\", about 130 cm; rests on the wall plate stubs over the posts at both ends, the opening becomes about 200 cm high":"4×4\", ca. 130 cm; hviler på remstumperne over stolperne i begge ender, åbningen bliver ca. 200 cm høj","Infill stud":"Udfyldningsstolpe","45 × 95, cut to the pitch, closes the triangle":"45 × 95, skåret efter hældningen, lukker trekanten","45 × 195 C24, 450 cm long, 53.1 cm centres, overhangs of 30 and 64 cm":"45 × 195 C24, 450 cm langt, 53,1 cm c/c, udhæng på 30 og 64 cm","Fly rafter":"Kantspær","45 × 195, outer face 20 cm outside the wall":"45 × 195, yderside 20 cm uden for væggen","Blocking":"Klods","45 × 195, 15.5 cm long, 57.6 cm centres, one over each wall line":"45 × 195, 15,5 cm lang, 57,6 cm c/c, én over hver væglinje","Fixed under the joists, so the ceiling follows the pitch":"Monteret under spærene, så loftet følger hældningen","Insulation, 100 mm":"Isolering, 100 mm","Leaves a ventilated air gap of about 95 mm above":"Efterlader ca. 95 mm ventileret luftspalte ovenover","OSB/3 deck, 18 mm":"OSB/3-underlag, 18 mm","Tongue-and-groove sheets, 244 × 61 cm, staggered joints":"Plader med not og fer, 244 × 61 cm, forskudte samlinger","Screwed to the OSB before the felt; the nose drops into the gutter, pieces overlap about 5 cm":"Skrues på OSB’en før tagpappen; næsen går ned i tagrenden, stykker med ca. 5 cm overlæg","45° edge trim":"Kantprofil 45°","Aluminium, screwed to the OSB before the felt: 5–6 cm down over the bargeboard, up over the edge and 45° down onto the roof; pieces overlap about 5 cm":"Aluminium, skrues på OSB’en før tagpappen: 5–6 cm ned over vindskeden, op over kanten og 45° ned på taget; stykker med ca. 5 cm overlæg","Same trim as on the sides, down over the fascia":"Samme profil som i siderne, ned over sternbrættet","Self-adhesive single-layer mineral felt, strips about 1 m wide with 10 cm overlap, laid over the flanges of the trims":"Selvklæbende ét-lags tagpap med skifer, baner ca. 1 m brede med 10 cm overlæg, lagt ind over profilernes flanger","Felt adhesive or bitumen sealant along the edge of the felt against the trims and on the drip edge":"Tagpapklæber eller bitumenfuge langs tagpappens kant mod profilerne og på fodblikket","Angle bracket":"Vinkelbeslag","Two per joist at each wall plate; connector nails as the manufacturer specifies":"To pr. spær ved hver rem; kamsøm efter producentens anvisning","Perforated strap":"Hulbånd","From the new wall plate down over the old one and into the post; carries wind uplift down into the wall":"Fra den nye rem ned over den gamle rem og ind i stolpen; fører vindsug ned i væggen","Frieze OSB, 12 mm":"Frise-OSB, 12 mm","Closes the triangle and braces the build-up":"Lukker trekanten og afstiver opbygningen","Batten":"Lægte","≈38 mm, sets the frieze about 6 mm out in front of the old cladding":"≈38 mm, sætter frisen ca. 6 mm ud foran den gamle beklædning","Laps 2.5 cm down over the old cladding and stops at the soffit; a narrow wedge, about 1 cm at the low end and 10 cm at the high end":"Går 2,5 cm ned over den gamle beklædning og stopper ved underbeklædningen; en smal kile, ca. 1 cm i den lave ende og 10 cm i den høje","Frieze over the door":"Frise over døren","Stops just above the door leaf; fit a drip moulding here":"Stopper lige over dørbladet; sæt et vandnæseprofil her","Fascia, 2 × 25 mm":"Sternbræt, 2 × 25 mm","Double board; the lower one hides the ends of the wall plates":"Dobbelt bræt; det nederste skjuler remmenes ender","Bargeboard, 2 × 25 mm":"Vindskede, 2 × 25 mm","Double board; the lower one hangs about 10 cm below the fly rafter":"Dobbelt bræt; det nederste hænger ca. 10 cm under kantspæret","Same line as on the sides, about 10 cm below the joists":"Samme linje som i siderne, ca. 10 cm under spærene","Side soffit":"Underbeklædning i siden","Flush under the ends of the wall plates, about 10 cm below the joists; needs packing to screw into":"I flugt under remmenes ender, ca. 10 cm under spærene; kræver opklodsning at skrue i","Vent gap with insect mesh":"Ventilationsspalte med insektnet","Air in at the low end and out at the high end, in every joist bay":"Luft ind i den lave ende og ud i den høje, i hvert spærfag","Eaves baffle":"Vindplade","Holds the insulation back at the wall line and keeps a clear air gap of about 7–9 cm above it":"Holder isoleringen tilbage ved væglinjen og sikrer en fri luftspalte på ca. 7–9 cm over den","Fresh-air vent":"Friskluftrist","Low in the back wall at the high end, diagonally across from the extractor; insect mesh on the outside":"Lav placering i bagvæggen ved den høje ende, diagonalt fra udsugningen; insektnet på ydersiden","Extractor fan":"Udsugningsventilator","High in the wall at the low end, above the workbench and diagonally across from the fresh-air vent; with a humidistat, so it only runs when humidity is high":"Højt i væggen i den lave ende, over arbejdsbordet og diagonalt fra friskluftristen; med hygrostat, så den kun kører ved høj luftfugtighed","External grille":"Udvendig rist","With insect mesh and a self-closing flap":"Med insektnet og selvlukkende spjæld","Air above the insulation":"Luft over isoleringen","In through the vent gap at the low end, up through the joist bay and out at the high end":"Ind gennem ventilationsspalten i den lave ende, op gennem spærfaget og ud i den høje ende","Airflow in the shed":"Luftstrøm i skuret","Fresh air in low in the back wall at the high end and out through the extractor high above the workbench":"Frisk luft ind lavt i bagvæggen ved den høje ende og ud gennem udsugningen højt over arbejdsbordet","Door frame":"Dørkarm","Set on plastic packers and a damp-proof course":"Sat på plastklodser og en fugtspærre","Door leaf":"Dørblad","Outward-opening insulated door with glass, frame about 105 cm":"Udadgående isoleret dør med glas, karm ca. 105 cm","Double glazing":"Termorude","Optional glass in the upper half":"Valgfrit glas i den øverste halvdel","Aluminium threshold":"Bundstykke i aluminium","Does not draw water from the paving":"Suger ikke vand fra fliserne","Door handle":"Dørhåndtag","Gutter, low end":"Tagrende, lav ende","Half-round gutter with a slight fall towards the outlet at the corner":"Halvrund rende med svagt fald mod afløbet ved hjørnet","Stop end":"Endebund","Closes the end of the gutter":"Lukker renden i enden","Gutter front edge":"Rendens forkant","Rolled bead, held by the gutter bracket":"Oprullet kant, holdes af rendejernet","Outlet":"Afløbsstuds","Under the gutter at the corner":"Under renden ved hjørnet","Downpipe":"Nedløbsrør","Vertical piece from the outlet down below the fascia":"Lodret stykke fra afløbet ned under sternbrættet","45° bend":"Bøjning 45°","First bend of the offset":"Første bøjning i svanehalsen","Offset":"Svanehals","Two 45° bends bring the pipe in to the wall under the overhang":"To bøjninger på 45° fører røret ind til væggen under udhænget","Second bend of the offset":"Anden bøjning i svanehalsen","Along the wall, about 2 cm from the cladding, down to the water butt":"Langs væggen, ca. 2 cm fra beklædningen, ned til regnvandstønden","Shoe":"Udløbsbøjning","Directs the water into the butt or away from the wall":"Leder vandet ud i tønden eller væk fra væggen","Gutter bracket":"Rendejern","Screwed to the fascia about every 60 cm; spacing as the manufacturer specifies":"Skrues på sternbrættet ca. hver 60 cm; afstand efter producentens anvisning","Pipe clip":"Rørholder","Holds the downpipe about 2 cm from the cladding":"Holder nedløbsrøret ca. 2 cm fra beklædningen","Prepare and clear":"Forbered og ryd","Remove the old roof: the plastic sheets, the packed-up rafters, the blocks and the extended wall plates with their halving joints. Check the posts and old wall plate for rot and loose joints, especially in the corner by the door. Cut a 20–30 cm strip off the top of the inside OSB so you can reach the wall plate and the post tops.":"Fjern det gamle tag: plastpladerne, de opklodsede spær, klodserne og de forlængede remme med bladsamlinger. Tjek stolper og gammel rem for råd og løse samlinger, især i hjørnet ved døren. Skær et bånd på 20–30 cm af den indvendige OSB øverst, så du kan komme til remmen og stolpetoppene.","Crowbar":"Koben","Plunge saw or circular saw":"Dyksav eller rundsav","Spirit level":"Vaterpas","Ladder":"Stige","Measure your 4x4s and the height of the wall plate before you order. The heights in the model assume 10 cm.":"Mål dine 4x4 og remmens højde, inden du bestiller. Højderne i modellen regner med 10 cm.","Low end: one new 4x4 on top of the old wall plate. High end: two 4x4s, where only the upper one extends 20 cm out to each side. Bevel the top to the roof pitch (≈1.7°) so the joists sit flat. Cut the old wall plate over the door out between the posts, and run the new header all the way to the corner so it rests on the stubs over the posts at both ends. The lower wall plate at the high end butts against the header.":"Lav ende: én ny 4x4 oven på den gamle rem. Høj ende: to 4x4, hvor kun den øverste forlænges 20 cm ud til hver side. Affas oversiden i taghældningen (≈1,7°), så spærene ligger plant. Skær den gamle rem over døren ud mellem stolperne, og læg den nye overligger helt ud til hjørnet, så den hviler på stumperne over stolperne i begge ender. Den nederste rem i den høje ende støder op mod overliggeren.","2 × 4x4, about 310 cm":"2 × 4x4, ca. 310 cm","1 × 4x4, about 260 cm":"1 × 4x4, ca. 260 cm","1 × 4x4, about 130 cm":"1 × 4x4, ca. 130 cm","Structural screws":"Konstruktionsskruer","Power planer":"Elhøvl","Drill driver":"Skruemaskine","Screw the stacked 4x4s together every 30–40 cm so they act as one beam.":"Skru de stablede 4x4 sammen hver 30–40 cm, så de virker som én bjælke.","Lay the joists":"Læg spærene","Cut six joists from 480 to 450 cm. Lay them at 53.1 cm centres, the outer ones flush with the long walls, so they overhang 30 cm at the low end and 64 cm at the high end.":"Afkort seks spær fra 480 til 450 cm. Læg dem med 53,1 cm c/c, de yderste i flugt med de lange vægge, så de rager 30 cm ud i den lave ende og 64 cm i den høje.","6 × joists 45×195 C24, 480 cm":"6 × spær 45×195 C24, 480 cm","Circular saw":"Rundsav","Tape measure":"Målebånd","Square":"Vinkel","Have the timber merchant or a structural engineer confirm the size before you order.":"Få dimensionen bekræftet af trælasten eller en statiker, inden du bestiller.","Fit a fly rafter 20 cm outside each long wall, carried by the extended wall plates. Join it to the outer joist with blocking every 57.6 cm and one over each wall line.":"Sæt et kantspær 20 cm uden for hver lang væg, båret af de forlængede remme. Forbind det med det yderste spær med klodser hver 57,6 cm og én over hver væglinje.","2 × 45×195, 480 cm":"2 × 45×195, 480 cm","14 × blocks 45×195, 15.5 cm":"14 × klodser 45×195, 15,5 cm","The offcuts from the joists give two blocks each.":"Afskæringerne fra spærene giver to klodser hver.","Fix every joist and fly rafter to the wall plates with angle brackets. Run perforated strap from the new wall plates down over the old one and into the posts at both ends, so wind uplift is carried down into the wall.":"Fastgør hvert spær og kantspær til remmene med vinkelbeslag. Sæt hulbånd fra de nye remme ned over den gamle rem og ind i stolperne i begge ender, så vindsuget føres ned i væggen.","28 × angle brackets":"28 × vinkelbeslag","Perforated strap, about 3 m":"Hulbånd, ca. 3 m","Connector nails":"Kamsøm","Hammer":"Hammer","Use the number of connector nails the bracket manufacturer specifies.":"Brug det antal kamsøm, beslagproducenten angiver.","OSB deck":"OSB-underlag","Lay 18 mm tongue-and-groove OSB/3 on the joists and fly rafters with staggered joints, and screw into every joist.":"Læg 18 mm OSB/3 med not og fer på spær og kantspær med forskudte samlinger, og skru i hvert spær.","OSB/3 18 mm, tongue and groove, about 15 m²":"OSB/3 18 mm, not og fer, ca. 15 m²","Screws":"Skruer","Straightedge":"Retskede","No more than ±3 mm deviation over a 1 m straightedge, and no steps over 3 mm between sheets.":"Højst ±3 mm afvigelse på en 1 m retskede, og ingen spring over 3 mm mellem pladerne.","Fit the double 25 mm boards. The lower one hides the ends of the wall plates, and the upper one is flush with the top of the OSB. At the corners the layers are butted so each layer meets flush.":"Montér de dobbelte brædder på 25 mm. Det nederste skjuler remmenes ender, og det øverste flugter med oversiden af OSB’en. I hjørnerne stødes lagene, så hvert lag mødes i flugt.","Boards 25 mm, about 31 m in total":"Brædder 25 mm, ca. 31 m i alt","Stainless screws":"Rustfri skruer","Prime all faces and end grain before fitting.":"Grundmal alle sider og endetræ inden montering.","Screw the gutter brackets to the fascia at the low end about every 60 cm, with a fall towards the outlet at the corner. Fit the pipe clips to the wall for the downpipe.":"Skru rendejernene på sternbrættet i den lave ende ca. hver 60 cm, med fald mod afløbet ved hjørnet. Sæt rørholderne på væggen til nedløbsrøret.","6 × gutter brackets":"6 × rendejern","2 × pipe clips":"2 × rørholdere","String line or laser":"Snor eller laser","Spacing and fall as the gutter manufacturer specifies.":"Afstand og fald efter tagrendeproducentens anvisning.","Drip edge and edge trims":"Fodblik og kantprofiler","Screw the drip edge at the low end and the 45° edge trims along the sides and the high end directly to the OSB. The trims run 5–6 cm down over the bargeboards and fascia, up over the edge and 45° down onto the roof. Pieces overlap about 5 cm, and the corners are closed.":"Skru fodblikket i den lave ende og 45°-kantprofilerne langs siderne og den høje ende direkte på OSB’en. Profilerne går 5–6 cm ned over vindskeder og sternbræt, op over kanten og 45° ned på taget. Stykkerne overlapper ca. 5 cm, og hjørnerne lukkes.","Drip edge, about 3.2 m":"Fodblik, ca. 3,2 m","45° edge trim, about 12.5 m":"45°-kantprofil, ca. 12,5 m","Corner pieces":"Hjørnestykker","Tin snips":"Pladesaks","Roll out the self-adhesive single-layer felt in strips with 10 cm overlap, over the flanges of the drip edge and edge trims. Roll the seams down firmly.":"Rul den selvklæbende ét-lags tagpap ud i baner med 10 cm overlæg, ind over flangerne på fodblik og kantprofiler. Rul samlingerne grundigt efter.","Self-adhesive single-layer felt, about 16 m²":"Selvklæbende ét-lags tagpap, ca. 16 m²","Seam roller":"Tagrulle","Utility knife":"Hobbykniv","Check that the product is approved as a single-layer system at a pitch of about 3 %, and what minimum temperature the adhesive needs.":"Tjek at produktet er godkendt som ét-lags system ved en hældning på ca. 3 %, og hvilken minimumstemperatur klæbningen kræver.","Seal the joint between the edge of the felt and the trims with a bead of felt adhesive or bitumen sealant along the sides, the high end and on the drip edge.":"Luk overgangen mellem tagpappens kant og profilerne med en fuge af tagpapklæber eller bitumenfuge langs siderne, den høje ende og på fodblikket.","Felt adhesive or bitumen sealant":"Tagpapklæber eller bitumenfuge","Caulking gun":"Fugepistol","Clip the gutter into the brackets, fit the stop ends and outlet, and run the downpipe in an offset to the wall and down to the water butt.":"Klik tagrenden i rendejernene, sæt endebunde og afløb på, og før nedløbsrøret i en svanehals ind til væggen og ned til regnvandstønden.","Gutter, about 3.2 m":"Tagrende, ca. 3,2 m","2 × stop ends":"2 × endebund","2 × 45° bends":"2 × bøjning 45°","Downpipe, about 2 m":"Nedløbsrør, ca. 2 m","Hacksaw or fine-tooth saw":"Nedstryger eller fin sav","Infill and frieze":"Udfyldning og frise","Fit infill studs between the wall plate and the outer joist, and close the triangle with 12 mm OSB. Seal the end grain of the old boards, and fit battens and frieze boards that lap 2.5 cm down over the old cladding with a drip edge.":"Sæt udfyldningsstolper mellem remmen og det yderste spær, og luk trekanten med 12 mm OSB. Forsegl endetræet på de gamle brædder, og montér lægter og frisebrædder, der går 2,5 cm ned over den gamle beklædning med drypnæse.","45×95 for studs":"45×95 til stolper","OSB/3 12 mm":"OSB/3 12 mm","Battens about 38 mm":"Lægter ca. 38 mm","Insect mesh":"Insektnet","Staple gun":"Hæftepistol","Soffit and ventilation":"Underbeklædning og ventilation","Fit packing under the joists and blocking, and clad the overhang flush under the ends of the wall plates. Leave a vent gap with insect mesh open at each end, in every joist bay.":"Sæt opklodsning under spær og klodser, og beklæd udhænget i flugt under remmenes ender. Lad en ventilationsspalte med insektnet stå åben i hver ende, i alle spærfag.","Soffit boards":"Underbeklædningsbrædder","Battens for packing":"Lister til opklodsning","Paint the boards on all faces before fitting them.":"Mal brædderne på alle sider, inden de monteres.","Insulation and ceiling":"Isolering og loft","From inside: fit eaves baffles at both wall lines, and lay 100 mm of insulation between the joists, or up to about 145 mm if the shed will be heated. Keep at least 45 mm of air above the insulation, and line the ceiling under the joists.":"Indefra: sæt vindplader ved begge væglinjer, og læg 100 mm isolering mellem spærene, eller op til ca. 145 mm, hvis skuret skal have varme. Hold mindst 45 mm luft over isoleringen, og beklæd loftet under spærene.","Insulation batts 100 mm, about 9 m²":"Isoleringsbatts 100 mm, ca. 9 m²","Ceiling boards or sheets":"Loftbrædder eller plader","Battens to hold the insulation down":"Lister til at holde isoleringen nede","Insulation knife":"Isoleringskniv","The roof is hidden in this step so you can see inside.":"Taget er skjult i dette trin, så du kan se ind.","New door":"Ny dør","Fit the new door and frame in the raised opening. The frame is screwed to the posts and header and stands on plastic packers and a damp-proof course above the paving. Finish with sealant under the threshold and a drip moulding over the door.":"Sæt den nye dør med karm i den forhøjede åbning. Karmen skrues i stolperne og overliggeren og står på plastklodser og en fugtspærre over fliserne. Afslut med fugemasse under bundstykket og en vandnæse over døren.","Outward-opening exterior door, frame about 105 cm":"Udadgående yderdør, karm ca. 105 cm","Plastic packers":"Plastklodser","Damp-proof course":"Fugtspærre","Sealant":"Fugemasse","Active ventilation":"Aktiv ventilation","Fit the fresh-air vent low in the back wall at the high end and the extractor high in the wall above the workbench. The fan needs a humidistat and must be connected by an electrician.":"Sæt friskluftristen lavt i bagvæggen ved den høje ende og udsugningen højt i væggen over arbejdsbordet. Ventilatoren skal have hygrostat og tilsluttes af en elinstallatør.","Extractor fan with humidistat":"Udsugningsventilator med hygrostat","Fresh-air vent with insect mesh":"Friskluftrist med insektnet","2 × wall sleeves":"2 × vægrør","Hole saw":"Hulsav","The cladding is hidden in this step so you can see the air's path.":"Beklædningen er skjult i dette trin, så du kan se luftens vej.","Done":"Færdig","The roof is finished. Check the edge trims, seals, gutter and ventilation after the first heavy rain, and inspect the paint on end grain and joints.":"Taget er færdigt. Tjek kantprofiler, fuger, tagrende og ventilation efter den første kraftige regn, og efterse maling på endetræ og samlinger.","Planed C24 joist timber 45×195, 480 cm":"Spærtræ C24 høvlet 45×195, 480 cm","6 joists, 2 fly rafters, 1 for blocking. 45 kr/m.":"6 bjælker, 2 vindskedespær, 1 til mellemstykker. 45 kr/m.","Post 100×100 Danish spruce C18, 360 cm":"Stolpe 100×100 dansk gran C18, 360 cm","Wall plates 310 cm at the low and high ends. Untreated, so visible ends must be painted.":"Remme 310 cm ved lav og høj ende. Ubehandlet, så synlige ender skal males.","Post 100×100 Danish spruce C18, 420 cm":"Stolpe 100×100 dansk gran C18, 420 cm","Lower wall plate 260 cm + door header 130 cm.":"Nederste rem 260 cm + dørhammer 130 cm.","NPI OSB/3 TG2 18 mm, tongue and groove, 122×244":"NPI OSB/3 TG2 18 mm, fer og not, 122×244","Roof deck about 14 m² plus waste.":"Tagdæk ca. 14 m² plus spild.","4 for the ceiling, 1 for the triangles. The model says 12 mm; 11 mm was the closest I found.":"4 til loft, 1 til trekanterne. Modellen siger 12 mm; 11 mm var det nærmeste, jeg fandt.","Insulation":"Isolering","Rockwool Flexibatts 37, 95 mm, 4.47 m²/pack":"Rockwool Flexibatts 37, 95 mm, 4,47 m²/pk","No 100 mm found. Batts are 570 mm wide and the bays 486 mm, so they must be cut.":"Ingen 100 mm fundet. Batts er 570 mm brede, fagene 486 mm, så de skal skæres.","Eaves baffles":"Vindstop ved skunk","Not priced.":"Ikke prissat.","Roof":"Tag","Isola Selvbygger roofing felt, 1×7 m":"Isola Selvbygger tagpap, 1×7 m","See the pitch warning below.":"Se advarslen om hældning nedenfor.","Icopal fascia trim 5A 65 mm with angled edge, 1 m":"Icopal sternkapsel 5A 65 mm m/skrå kant, 1 m","Sides and high end, about 12.1 m. Check that the trim fits the detail.":"Sider og høj ende, ca. 12,1 m. Tjek at profilen passer til detaljen.","Icopal drip edge 12, 1 m":"Icopal tagfod 12, 1 m","Low end, about 3.1 m.":"Lav ende, ca. 3,1 m.","Bitumen sealant":"Bitumen-fugemasse","Edges and overhang":"Kanter og udhæng","Fascia and bargeboards 25 mm, double":"Stern- og vindskedebrædder 25 mm, dobbelt","Not priced. About 15.2 m perimeter × 2 layers.":"Ikke prissat. Ca. 15,2 m omkreds × 2 lag.","Soffit boards for the overhang, painted white":"Underbeklædning til udhæng, malet hvid","Frieze: battens about 38 mm + insect mesh":"Frise: lister ca. 38 mm + insektnet","Vent grilles with insect mesh":"Ventilationsriste med insektnet","Not priced. Every bay at both ends.":"Ikke prissat. Hvert fag i begge ender.","Gutter":"Tagrende","Plastmo gutter no. 10":"Plastmo tagrende nr. 10","237 kr is the price for 3 m. You need over 3.1 m, so pick a longer length.":"237 kr er prisen for 3 m. Du skal bruge over 3,1 m, så vælg en længere længde.","Gutter brackets, stop ends, outlet, downpipe and offset":"Rendejern, endebunde, afløb, nedløb og svanehals","Not priced. 10-4 has a gutter calculator.":"Ikke prissat. 10-4 har en tagrendeberegner.","Brackets and screws":"Beslag og skruer","Perforated strap, angle brackets, structural screws, nails":"Hulbånd, vinkelbeslag, konstruktionsskruer, søm","Door and electrics":"Dør og el","Insulated outward-opening exterior door, frame about 105–106 cm":"Isoleret udadgående yderdør, karm ca. 105–106 cm","Not priced. See the range of shed doors.":"Ikke prissat. Se udvalget af udhusdøre.","Fan with humidistat, IP44 spotlights with sensor":"Ventilator m. hygrostat, spots IP44 m. sensor","Not priced. Needs an electrician.":"Ikke prissat. Kræver elinstallatør.","Delivery":"Levering","Freight, items up to 7 m":"Fragt, emner op til 7 m","Rate shown on a 10-4 product page. The shops are in Jutland, so plan on delivery. Check in the basket.":"Sats vist på en produktside hos 10-4. Butikkerne ligger i Jylland, så regn med levering. Tjek i kurven.","pcs":"stk","sheets":"plade","packs":"pk","rolls":"rl","tubes":"patron","m":"lbm","set":"sæt","Item":"Vare","Qty":"Antal","Unit price":"Stykpris","Total":"I alt","not priced":"ikke prissat","Priced items in total":"Prissatte varer i alt","items are not priced":"poster er ikke prissat",", so the total will be higher.":", så den samlede pris bliver højere.","Pitch:":"Hældning:","10-4 states that Isola Selvbygger can be used down to 3°. This roof is about 1.7°. Clear it with Isola or 10-4 before you buy the felt. Otherwise a different system is needed, for example 2-layer.":"10-4 angiver, at Isola Selvbygger kan bruges ned til 3°. Taget her har ca. 1,7°. Afklar det med Isola eller 10-4, før du køber pappet. Ellers skal der et andet system til, fx 2-lag.","18 mm tongue-and-groove OSB costs 274.95 kr at Bauhaus against 360 kr at 10-4.":"18 mm OSB med fer og not koster 274,95 kr. hos Bauhaus mod 360 kr. hos 10-4.","10-4 gives volume discounts on several items, for example 7 % from 20 OSB sheets.":"10-4 giver mængderabat på flere varer, fx 7 % fra 20 OSB-plader.","Prices change. Check them on the site before you order.":"Priserne ændrer sig. Tjek dem på siden, før du bestiller.","Language":"Sprog","Rafter 1 of 6":"Spær 1 af 6","Rafter 2 of 6":"Spær 2 af 6","Rafter 3 of 6":"Spær 3 af 6","Rafter 4 of 6":"Spær 4 af 6","Rafter 5 of 6":"Spær 5 af 6","Rafter 6 of 6":"Spær 6 af 6"};
+let LANG='en'; try{ if(localStorage.getItem('shed-lang')==='da') LANG='da'; }catch(e){}
+const tr=t=>(LANG==='da'&&t&&DA[t]!=null)?DA[t]:t;
+let renderShop=()=>{};
 // ---------- geometry constants (metres) ----------
 const SL=3.56, SW=2.70;              // shed outer length (along fall) and width
 const T=0.10/(SL-0.10), TH=Math.atan(T);
@@ -228,36 +239,36 @@ const yb=x=>2.10+(x-0.05)*T;          // underside of joists
 const DOOR=[2.38,3.46];
 
 const LAYERS=[
- {id:'frame', name:'Stolper, løsholter og gamle remme', group:'Eksisterende', color:'#8C8A70', ex:{y:0,out:0}},
- {id:'clad',  name:'1 på 2-beklædning',            group:'Eksisterende', color:'#4F6244', ex:{y:0,out:0.8}},
- {id:'screen',name:'Affaldsskærm (anslået)',       group:'Eksisterende', color:'#566A4A', ex:{y:0,out:0.8}},
- {id:'beams', name:'Nye remme og overligger', group:'Ny konstruktion', color:'#D7AE6E', ex:{y:0.45,out:0}},
- {id:'infill',name:'Udfyldningsstolper',     group:'Ny konstruktion', color:'#CDA466', ex:{y:0.45,out:0.15}},
- {id:'joists',name:'Spær 45×195',            group:'Ny konstruktion', color:'#E6C894', ex:{y:0.95,out:0}},
- {id:'ladder',name:'Kantspær og klodser',    group:'Ny konstruktion', color:'#DDBD86', ex:{y:0.95,out:0.35}},
- {id:'beslag',name:'Beslag og hulbånd',      group:'Ny konstruktion', color:'#B9BEC0', ex:{y:0.7,out:0.1}},
- {id:'ceiling',name:'Loftbrædder',            group:'Tagopbygning', color:'#EAD9B6', ex:{y:0.6,out:0}},
- {id:'insul', name:'Isolering 100 mm',       group:'Tagopbygning', color:'#EBD27A', ex:{y:1.35,out:0}},
- {id:'deck',  name:'OSB-underlag 18 mm',     group:'Tagopbygning', color:'#C79B5E', ex:{y:1.75,out:0}},
- {id:'drip',  name:'Fodblik, lav ende',       group:'Tagopbygning', color:'#A3A8A6', ex:{y:1.95,out:0.25}},
- {id:'verge', name:'Kantprofiler 45°, sider', group:'Tagopbygning', color:'#A3A8A6', ex:{y:1.95,out:0.25}},
- {id:'hightrim',name:'Kantprofil 45°, høj ende', group:'Tagopbygning', color:'#A3A8A6', ex:{y:1.95,out:0.25}},
- {id:'felt1', name:'Tagpap, 1 lag',           group:'Tagopbygning', color:'#2E3130', ex:{y:2.3,out:0}},
- {id:'bead',  name:'Tætningsfuge',            group:'Tagopbygning', color:'#141514', ex:{y:2.5,out:0}},
- {id:'fbk',   name:'Frise: OSB og lægter', group:'Vægge og kanter', color:'#BF955A', ex:{y:0.45,out:0.55}},
- {id:'frieze',name:'Frisebrædder',         group:'Vægge og kanter', color:'#5E7451', ex:{y:0.45,out:0.95}},
- {id:'fascia',name:'Sternbrædder og vindskeder', group:'Vægge og kanter', color:'#5A6F4D', ex:{y:0.95,out:0.55}},
- {id:'soffit',name:'Underbeklædning', group:'Vægge og kanter', color:'#F1F1EC', ex:{y:0.65,out:0}},
- {id:'door',  name:'Dør og karm',          group:'Vægge og kanter', color:'#3E5034', ex:{y:0,out:0.9}},
- {id:'gutter',name:'Tagrende og nedløb',   group:'Vægge og kanter', color:'#8E9497', ex:{y:0.95,out:0.85}},
- {id:'roofvent',name:'Tagventilation og vindplader', group:'Ventilation', color:'#2B302B', ex:{y:0.65,out:0}},
- {id:'fan',name:'Udsugning og friskluftrist', group:'Ventilation', color:'#E4E6E1', ex:{y:0,out:0.3}},
- {id:'airflow',name:'Luftstrøm (pile)', group:'Ventilation', color:'#4AA3D8', ex:{y:0,out:0}},
- {id:'gutterhw',name:'Rendejern og rørholdere', group:'Vægge og kanter', color:'#B9BEC0', ex:{y:0.95,out:0.6}},
- {id:'ground',name:'Terræn',                     group:'Omgivelser', color:'#C6CAC0', ex:{y:0,out:0}},
+ {id:'frame', name:'Posts, rails and old wall plates', group:'Existing', color:'#8C8A70', ex:{y:0,out:0}},
+ {id:'clad',  name:'Board-on-board cladding',            group:'Existing', color:'#4F6244', ex:{y:0,out:0.8}},
+ {id:'screen',name:'Bin screen (estimated)',       group:'Existing', color:'#566A4A', ex:{y:0,out:0.8}},
+ {id:'beams', name:'New wall plates and header', group:'New structure', color:'#D7AE6E', ex:{y:0.45,out:0}},
+ {id:'infill',name:'Infill studs',     group:'New structure', color:'#CDA466', ex:{y:0.45,out:0.15}},
+ {id:'joists',name:'Joists 45×195',            group:'New structure', color:'#E6C894', ex:{y:0.95,out:0}},
+ {id:'ladder',name:'Fly rafters and blocking',    group:'New structure', color:'#DDBD86', ex:{y:0.95,out:0.35}},
+ {id:'beslag',name:'Brackets and straps',      group:'New structure', color:'#B9BEC0', ex:{y:0.7,out:0.1}},
+ {id:'ceiling',name:'Ceiling boards',            group:'Roof build-up', color:'#EAD9B6', ex:{y:0.6,out:0}},
+ {id:'insul', name:'Insulation 100 mm',       group:'Roof build-up', color:'#EBD27A', ex:{y:1.35,out:0}},
+ {id:'deck',  name:'OSB deck 18 mm',     group:'Roof build-up', color:'#C79B5E', ex:{y:1.75,out:0}},
+ {id:'drip',  name:'Drip edge, low end',       group:'Roof build-up', color:'#A3A8A6', ex:{y:1.95,out:0.25}},
+ {id:'verge', name:'45° edge trims, sides', group:'Roof build-up', color:'#A3A8A6', ex:{y:1.95,out:0.25}},
+ {id:'hightrim',name:'45° edge trim, high end', group:'Roof build-up', color:'#A3A8A6', ex:{y:1.95,out:0.25}},
+ {id:'felt1', name:'Roofing felt, 1 layer',           group:'Roof build-up', color:'#2E3130', ex:{y:2.3,out:0}},
+ {id:'bead',  name:'Sealant bead',            group:'Roof build-up', color:'#141514', ex:{y:2.5,out:0}},
+ {id:'fbk',   name:'Frieze: OSB and battens', group:'Walls and edges', color:'#BF955A', ex:{y:0.45,out:0.55}},
+ {id:'frieze',name:'Frieze boards',         group:'Walls and edges', color:'#5E7451', ex:{y:0.45,out:0.95}},
+ {id:'fascia',name:'Fascia and bargeboards', group:'Walls and edges', color:'#5A6F4D', ex:{y:0.95,out:0.55}},
+ {id:'soffit',name:'Soffit', group:'Walls and edges', color:'#F1F1EC', ex:{y:0.65,out:0}},
+ {id:'door',  name:'Door and frame',          group:'Walls and edges', color:'#3E5034', ex:{y:0,out:0.9}},
+ {id:'gutter',name:'Gutter and downpipe',   group:'Walls and edges', color:'#8E9497', ex:{y:0.95,out:0.85}},
+ {id:'roofvent',name:'Roof vents and eaves baffles', group:'Ventilation', color:'#2B302B', ex:{y:0.65,out:0}},
+ {id:'fan',name:'Extractor fan and fresh-air vent', group:'Ventilation', color:'#E4E6E1', ex:{y:0,out:0.3}},
+ {id:'airflow',name:'Airflow (arrows)', group:'Ventilation', color:'#4AA3D8', ex:{y:0,out:0}},
+ {id:'gutterhw',name:'Gutter brackets and pipe clips', group:'Walls and edges', color:'#B9BEC0', ex:{y:0.95,out:0.6}},
+ {id:'ground',name:'Ground',                     group:'Surroundings', color:'#C6CAC0', ex:{y:0,out:0}},
 ];
 const LMAP={}; LAYERS.forEach(l=>LMAP[l.id]=l);
-const GROUPS=['Eksisterende','Ny konstruktion','Tagopbygning','Vægge og kanter','Ventilation','Omgivelser'];
+const GROUPS=['Existing','New structure','Roof build-up','Walls and edges','Ventilation','Surroundings'];
 const DEFAULT_OFF=['infill','ceiling','insul','fbk','screen'];
 
 // ---------- renderer / scene ----------
@@ -326,7 +337,7 @@ const I=(t,d)=>({t,d});
 (function(){
   const g=new THREE.Mesh(new THREE.PlaneGeometry(16,16),new THREE.MeshStandardMaterial({color:0xc6cac0,roughness:1}));
   g.rotation.x=-Math.PI/2; g.position.set(1.8,0,1.35); g.receiveShadow=true;
-  g.userData={layer:'ground',base:g.position.clone(),out:V(0,0,0),info:I('Terræn','Tegnet vandret her')};
+  g.userData={layer:'ground',base:g.position.clone(),out:V(0,0,0),info:I('Ground','Drawn level here')};
   groups.ground.add(g); mats.groundPlane=g.material;
   const grid=new THREE.GridHelper(16,40,0x000000,0x000000);
   grid.material.transparent=true; grid.material.opacity=0.06; grid.position.set(1.8,0.002,1.35);
@@ -334,17 +345,17 @@ const I=(t,d)=>({t,d});
 })();
 
 // ---------- existing frame ----------
-const postI=I('Eksisterende stolpe','≈10 × 10 cm, ca. 190 cm op til den gamle rem');
+const postI=I('Existing post','≈10 × 10 cm, about 190 cm up to the old wall plate');
 [[0,0],[SL-0.1,0],[0,SW-0.1],[SL-0.1,SW-0.1],[1.18,0],[2.36,0],[1.30,SW-0.1],[2.28,SW-0.1],[0,1.30],[SL-0.1,1.30]]
  .forEach(([x,z])=>box('frame',x,x+0.10,0,1.90,z,z+0.10,postI));
-const railI=I('Eksisterende løsholt','Løsholt midt i vægrammen');
+const railI=I('Existing rail','Rail halfway up the wall frame');
 [[0.10,1.18],[1.28,2.36],[2.46,SL-0.10]].forEach(([a,b])=>box('frame',a,b,0.95,1.045,0,0.095,railI));
 [[0.10,1.30],[1.40,2.28]].forEach(([a,b])=>box('frame',a,b,0.95,1.045,SW-0.095,SW,railI));
 [[0.10,1.30],[1.40,SW-0.10]].forEach(([a,b])=>{box('frame',0,0.095,0.95,1.045,a,b,railI);box('frame',SL-0.095,SL,0.95,1.045,a,b,railI);});
-const beamI=I('Eksisterende rem','≈10 × 10 cm, overkant ca. 200 cm over terræn i den høje ende');
+const beamI=I('Existing wall plate','≈10 × 10 cm, top about 200 cm above the ground at the high end');
 box('frame',0,SL,1.90,2.00,0,0.10,beamI);
-box('frame',0,DOOR[0],1.90,2.00,SW-0.10,SW,I('Eksisterende rem','Skæres ved døren; stumpen bliver på stolpen'));
-box('frame',SL-0.10,SL,1.90,2.00,SW-0.10,SW,I('Stump af gammel rem','Hjørnestumpen bevares over stolpen'));
+box('frame',0,DOOR[0],1.90,2.00,SW-0.10,SW,I('Existing wall plate','Cut at the door; the stub stays on the post'));
+box('frame',SL-0.10,SL,1.90,2.00,SW-0.10,SW,I('Stub of old wall plate','The corner stub is kept above the post'));
 box('frame',0,0.10,1.90,2.00,0.10,SW-0.10,beamI);
 box('frame',SL-0.10,SL,1.90,2.00,0.10,SW-0.10,beamI);
 
@@ -360,26 +371,26 @@ function cladRun(layer,axis,a0,a1,inner,outer,skip,out,yTop,info){
     });
   }
 }
-const cladI=I('Eksisterende beklædning','1 på 2, 2 × 22 mm, op til overkant af den gamle rem');
+const cladI=I('Existing cladding','Board-on-board, 2 × 22 mm, up to the top of the old wall plate');
 cladRun('clad','x',-0.044,SL+0.044,[-0.022,0],[-0.044,-0.022],null,OUT.back,2.00,cladI);
 cladRun('clad','x',-0.044,SL+0.044,[SW,SW+0.022],[SW+0.022,SW+0.044],DOOR,OUT.front,2.00,cladI);
 cladRun('clad','z',0,SW,[-0.022,0],[-0.044,-0.022],null,OUT.low,2.00,cladI);
 cladRun('clad','z',0,SW,[SL,SL+0.022],[SL+0.022,SL+0.044],null,OUT.high,2.00,cladI);
 
 // ---------- bin screen (estimated) ----------
-const scrI=I('Affaldsskærm','Placering anslået ud fra billederne; toppen fastgøres til det nye yderste spær');
+const scrI=I('Bin screen','Position estimated from the photos; the top is fixed to the new outer joist');
 box('screen',SL+0.53,SL+0.62,0,1.90,0,0.09,scrI,OUT.back);
 box('screen',SL+0.044,SL+0.53,1.80,1.90,0,0.09,scrI,OUT.back);
 cladRun('screen','x',SL+0.044,SL+0.53,[-0.022,0],[-0.044,-0.022],null,OUT.back,1.90,scrI);
 
 // ---------- new beams + door header ----------
-box('beams',0,0.10,2.00,2.10,-0.20,SW+0.20,I('Ny rem, lav ende','4×4", ca. 310 cm, går ud under kantspærene'));
-box('beams',SL-0.10,SL,2.00,2.10,0,SW-0.10,I('Ny rem, høj ende, nederste','4×4", ca. 260 cm, støder op mod overliggeren over døren'));
-box('beams',SL-0.10,SL,2.10,2.20,-0.20,SW+0.20,I('Ny rem, høj ende, øverste','4×4", ca. 310 cm, bærer kantspærene'));
-box('beams',2.28,SL,2.00,2.10,SW-0.10,SW,I('Ny overligger over døren','4×4", ca. 130 cm; hviler på remstumperne over stolperne i begge ender, åbningen bliver ca. 200 cm høj'),OUT.none,new THREE.MeshStandardMaterial({color:0xB98A4E,roughness:0.82}));
+box('beams',0,0.10,2.00,2.10,-0.20,SW+0.20,I('New wall plate, low end','4×4", about 310 cm, runs out under the fly rafters'));
+box('beams',SL-0.10,SL,2.00,2.10,0,SW-0.10,I('New wall plate, high end, lower','4×4", about 260 cm, butts against the header over the door'));
+box('beams',SL-0.10,SL,2.10,2.20,-0.20,SW+0.20,I('New wall plate, high end, upper','4×4", about 310 cm, carries the fly rafters'));
+box('beams',2.28,SL,2.00,2.10,SW-0.10,SW,I('New header over the door','4×4", about 130 cm; rests on the wall plate stubs over the posts at both ends, the opening becomes about 200 cm high'),OUT.none,new THREE.MeshStandardMaterial({color:0xB98A4E,roughness:0.82}));
 
 // ---------- infill studs ----------
-const studI=I('Udfyldningsstolpe','45 × 95, skåret efter hældningen, lukker trekanten');
+const studI=I('Infill stud','45 × 95, cut to the pitch, closes the triangle');
 [0.10,0.70,1.30,1.90,2.50,3.10,SL-0.145].forEach(x=>box('infill',x,x+0.045,2.00,yb(x+0.0225),0,0.095,studI,OUT.back));
 [0.10,0.70,1.30,1.90,2.335].forEach(x=>box('infill',x,x+0.045,2.00,yb(x+0.0225),SW-0.095,SW,studI,OUT.front));
 [2.38,2.98,SL-0.145].forEach(x=>box('infill',x,x+0.045,2.10,yb(x+0.0225),SW-0.095,SW,studI,OUT.front));
@@ -387,13 +398,13 @@ const studI=I('Udfyldningsstolpe','45 × 95, skåret efter hældningen, lukker t
 // ---------- joists ----------
 const ZC=[0,1,2,3,4,5].map(k=>0.0225+k*0.531);
 ZC.forEach((zc,k)=>sbox('joists',-0.30,4.20,zc-0.0225,zc+0.0225,yb,0.195,
-  I(`Spær ${k+1} af 6`,'45 × 195 C24, 450 cm langt, 53,1 cm c/c, udhæng på 30 og 64 cm')));
+  I(`Rafter ${k+1} of 6`,'45 × 195 C24, 450 cm long, 53.1 cm centres, overhangs of 30 and 64 cm')));
 
 // ---------- fly rafters + noggins ----------
-const flyI=I('Kantspær','45 × 195, yderside 20 cm uden for væggen');
+const flyI=I('Fly rafter','45 × 195, outer face 20 cm outside the wall');
 sbox('ladder',-0.30,4.20,-0.20,-0.155,yb,0.195,flyI,OUT.back);
 sbox('ladder',-0.30,4.20,SW+0.155,SW+0.20,yb,0.195,flyI,OUT.front);
-const nogI=I('Klods','45 × 195, 15,5 cm lang, 57,6 cm c/c, én over hver væglinje');
+const nogI=I('Blocking','45 × 195, 15.5 cm long, 57.6 cm centres, one over each wall line');
 for(let k=0;k<=6;k++){
   const x0=0.05+k*((SL-0.10)/6)-0.0225;
   sbox('ladder',x0,x0+0.045,-0.155,0,yb,0.195,nogI,OUT.back);
@@ -401,16 +412,16 @@ for(let k=0;k<=6;k++){
 }
 
 // ---------- ceiling ----------
-sbox('ceiling',0.10,SL-0.10,0.10,SW-0.10,x=>yb(x)-0.012,0.012,I('Loftbrædder','Monteret under spærene, så loftet følger hældningen'));
+sbox('ceiling',0.10,SL-0.10,0.10,SW-0.10,x=>yb(x)-0.012,0.012,I('Ceiling boards','Fixed under the joists, so the ceiling follows the pitch'));
 
 // ---------- insulation ----------
 for(let k=0;k<5;k++){
   const z0=Math.max(ZC[k]+0.0225,0.10), z1=Math.min(ZC[k+1]-0.0225,SW-0.10);
-  sbox('insul',0.10,SL-0.10,z0,z1,yb,0.10,I('Isolering, 100 mm','Efterlader ca. 95 mm ventileret luftspalte ovenover'));
+  sbox('insul',0.10,SL-0.10,z0,z1,yb,0.10,I('Insulation, 100 mm','Leaves a ventilated air gap of about 95 mm above'));
 }
 
 // ---------- OSB deck sheets ----------
-const deckI=I('OSB/3-underlag, 18 mm','Plader med not og fer, 244 × 61 cm, forskudte samlinger');
+const deckI=I('OSB/3 deck, 18 mm','Tongue-and-groove sheets, 244 × 61 cm, staggered joints');
 for(let j=0;;j++){
   const z0=-0.20+j*0.61; if(z0>=SW+0.20-0.01) break;
   const z1=Math.min(z0+0.608,SW+0.20);
@@ -421,7 +432,7 @@ for(let j=0;;j++){
 // ---------- edge flashings fixed to the OSB before the felt ----------
 const yd=x=>yb(x)+0.213;
 function pieces(a0,a1,maxLen,lap){ const o=[]; let p=a0; while(p<a1-0.001){ const q=Math.min(p+maxLen,a1); o.push([p,q]); if(q>=a1) break; p=q-lap; } return o; }
-const dripI=I('Fodblik, lav ende','Skrues på OSB’en før tagpappen; næsen går ned i tagrenden, stykker med ca. 5 cm overlæg');
+const dripI=I('Drip edge, low end','Screwed to the OSB before the felt; the nose drops into the gutter, pieces overlap about 5 cm');
 pieces(-0.25,SW+0.25,2.0,0.05).forEach(([p,q],i)=>{
   const d=i*0.0009;
   sbox('drip',-0.358,-0.24,p,q,x=>yd(x)+d,0.0015,dripI,OUT.low,steelMat);
@@ -431,7 +442,7 @@ pieces(-0.25,SW+0.25,2.0,0.05).forEach(([p,q],i)=>{
 // 45° edge profile, cross-section as (outward distance from deck edge, height above deck)
 // outward: 0 = deck edge; 0.05 = outer face of the bargeboard
 const PROF=[[0.0515,-0.055],[0.0515,0.030],[0.0194,0.030],[-0.0112,0.0015],[-0.070,0.0015],[-0.070,0],[-0.0094,0],[0.0200,0.0285],[0.0500,0.0285],[0.0500,-0.055]];
-const profI=I('Kantprofil 45°','Aluminium, skrues på OSB’en før tagpappen: 5–6 cm ned over vindskeden, op over kanten og 45° ned på taget; stykker med ca. 5 cm overlæg');
+const profI=I('45° edge trim','Aluminium, screwed to the OSB before the felt: 5–6 cm down over the bargeboard, up over the edge and 45° down onto the roof; pieces overlap about 5 cm');
 function sideProfile(sg,x0,x1,dy,o){
   const s2=new THREE.Shape();
   PROF.forEach(([w,v],i)=>{ const z=sg<0?-0.20-w:SW+0.20+w; const u=-z; i?s2.lineTo(u,v+dy):s2.moveTo(u,v+dy); });
@@ -445,18 +456,18 @@ pieces(-0.25,SW+0.25,2.0,0.05).forEach(([p,q],i)=>{
   const d=i*0.0009, s2=new THREE.Shape();
   PROF.forEach(([w,v],j)=>{ const x=4.20+w; j?s2.lineTo(x,yd(x)+v+d):s2.moveTo(x,yd(x)+v+d); });
   addMesh('hightrim',new THREE.ExtrudeGeometry(s2,{depth:q-p,bevelEnabled:false}),V(0,0,p),0,
-    I('Kantprofil 45°, høj ende','Samme profil som i siderne, ned over sternbrættet'),OUT.high,steelMat);
+    I('45° edge trim, high end','Same trim as on the sides, down over the fascia'),OUT.high,steelMat);
 });
 
 // ---------- single-layer felt ----------
-const feltI=I('Tagpap, 1 lag','Selvklæbende ét-lags tagpap med skifer, baner ca. 1 m brede med 10 cm overlæg, lagt ind over profilernes flanger');
+const feltI=I('Roofing felt, 1 layer','Self-adhesive single-layer mineral felt, strips about 1 m wide with 10 cm overlap, laid over the flanges of the trims');
 [-0.185,0.715,1.615,2.515].forEach((z0,i)=>{
   const z1=Math.min(z0+1.0,SW+0.185);
   sbox('felt1',-0.33,4.185,z0,z1,x=>yd(x)+0.0015+(i%2)*0.0008,0.003,feltI);
 });
 
 // ---------- bitumen bead where the felt meets the profiles ----------
-const beadI=I('Tætningsfuge','Tagpapklæber eller bitumenfuge langs tagpappens kant mod profilerne og på fodblikket');
+const beadI=I('Sealant bead','Felt adhesive or bitumen sealant along the edge of the felt against the trims and on the drip edge');
 function beadLine(a,b){
   const d=new THREE.Vector3().subVectors(b,a), len=d.length();
   const m=addMesh('bead',new THREE.CylinderGeometry(0.005,0.005,len,10),a.clone().add(b).multiplyScalar(0.5),0,beadI);
@@ -469,8 +480,8 @@ beadLine(V(4.188,yd(4.188)+bh,-0.19),V(4.188,yd(4.188)+bh,SW+0.19));
 beadLine(V(-0.33,yd(-0.33)+bh,-0.19),V(-0.33,yd(-0.33)+bh,SW+0.19));
 
 // ---------- brackets and straps ----------
-const angI=I('Vinkelbeslag','To pr. spær ved hver rem; kamsøm efter producentens anvisning');
-const strapI=I('Hulbånd','Fra den nye rem ned over den gamle rem og ind i stolpen; fører vindsug ned i væggen');
+const angI=I('Angle bracket','Two per joist at each wall plate; connector nails as the manufacturer specifies');
+const strapI=I('Perforated strap','From the new wall plate down over the old one and into the post; carries wind uplift down into the wall');
 const JZ=[-0.1775,...ZC,SW+0.1775];
 [0.05,SL-0.05].forEach(xs=>{
   const y0=yb(xs);
@@ -490,8 +501,8 @@ const JZ=[-0.1775,...ZC,SW+0.1775];
 
 // ---------- frieze backing (OSB + battens) ----------
 const fTop=x=>yb(x)-0.015;
-const fOsbI=I('Frise-OSB, 12 mm','Lukker trekanten og afstiver opbygningen');
-const batI=I('Lægte','≈38 mm, sætter frisen ca. 6 mm ud foran den gamle beklædning');
+const fOsbI=I('Frieze OSB, 12 mm','Closes the triangle and braces the build-up');
+const batI=I('Batten','≈38 mm, sets the frieze about 6 mm out in front of the old cladding');
 trap('fbk',0,SL,2.00,fTop,-0.012,0.012,fOsbI,OUT.back);
 trap('fbk',0,SL,2.00,fTop,SW,0.012,fOsbI,OUT.front);
 box('fbk',-0.012,0,2.00,2.10,0,SW,fOsbI,OUT.low);
@@ -506,18 +517,18 @@ box('fbk',SL,SL+0.012,2.00,2.20,0,SW,fOsbI,OUT.high);
 });
 
 // ---------- frieze boards ----------
-const frzI=I('Frisebrædder','Går 2,5 cm ned over den gamle beklædning og stopper ved underbeklædningen; en smal kile, ca. 1 cm i den lave ende og 10 cm i den høje');
+const frzI=I('Frieze boards','Laps 2.5 cm down over the old cladding and stops at the soffit; a narrow wedge, about 1 cm at the low end and 10 cm at the high end');
 const fbTop=x=>yb(x)-0.115;
 trap('frieze',-0.072,SL+0.072,1.975,fbTop,-0.072,0.022,frzI,OUT.back);
 trap('frieze',-0.072,DOOR[0],1.975,fbTop,SW+0.050,0.022,frzI,OUT.front);
-trap('frieze',DOOR[0],DOOR[1],2.005,fbTop,SW+0.050,0.022,I('Frise over døren','Stopper lige over dørbladet; sæt et vandnæseprofil her'),OUT.front);
+trap('frieze',DOOR[0],DOOR[1],2.005,fbTop,SW+0.050,0.022,I('Frieze over the door','Stops just above the door leaf; fit a drip moulding here'),OUT.front);
 trap('frieze',DOOR[1],SL+0.072,1.975,fbTop,SW+0.050,0.022,frzI,OUT.front);
 box('frieze',-0.072,-0.050,1.975,fbTop(-0.06),-0.072,SW+0.072,frzI,OUT.low);
 box('frieze',SL+0.050,SL+0.072,1.975,fbTop(SL+0.06),-0.072,SW+0.072,frzI,OUT.high);
 
 // ---------- fascia + bargeboards ----------
-const fasI=I('Sternbræt, 2 × 25 mm','Dobbelt bræt; det nederste skjuler remmenes ender');
-const barI=I('Vindskede, 2 × 25 mm','Dobbelt bræt; det nederste hænger ca. 10 cm under kantspæret');
+const fasI=I('Fascia, 2 × 25 mm','Double board; the lower one hides the ends of the wall plates');
+const barI=I('Bargeboard, 2 × 25 mm','Double board; the lower one hangs about 10 cm below the fly rafter');
 box('fascia',-0.325,-0.30,yb(-0.30)-0.115,yb(-0.30)+0.12,-0.225,SW+0.225,fasI,OUT.low);
 box('fascia',-0.35,-0.325,yb(-0.30)+0.10,yb(-0.30)+0.213,-0.25,SW+0.25,fasI,OUT.low);
 box('fascia',4.20,4.225,yb(4.20)-0.115,yb(4.20)+0.12,-0.225,SW+0.225,fasI,OUT.high);
@@ -528,16 +539,16 @@ sbox('fascia',-0.30,4.20,SW+0.20,SW+0.225,x=>yb(x)-0.115,0.235,barI,OUT.front);
 sbox('fascia',-0.325,4.225,SW+0.225,SW+0.25,x=>yb(x)+0.10,0.113,barI,OUT.front);
 
 // ---------- soffit + vents ----------
-const sofI=I('Underbeklædning','Samme linje som i siderne, ca. 10 cm under spærene');
+const sofI=I('Soffit','Same line as on the sides, about 10 cm below the joists');
 const sofB=x=>yb(x)-0.115;
 sbox('soffit',-0.30,-0.072,-0.20,SW+0.20,sofB,0.015,sofI);
 sbox('soffit',SL+0.072,4.20,-0.20,SW+0.20,sofB,0.015,sofI);
-sbox('soffit',-0.072,SL+0.072,-0.20,-0.072,sofB,0.015,I('Underbeklædning i siden','I flugt under remmenes ender, ca. 10 cm under spærene; kræver opklodsning at skrue i'));
-sbox('soffit',-0.072,SL+0.072,SW+0.072,SW+0.20,sofB,0.015,I('Underbeklædning i siden','I flugt under remmenes ender, ca. 10 cm under spærene; kræver opklodsning at skrue i'));
-const ventI=I('Ventilationsspalte med insektnet','Luft ind i den lave ende og ud i den høje, i hvert spærfag');
+sbox('soffit',-0.072,SL+0.072,-0.20,-0.072,sofB,0.015,I('Side soffit','Flush under the ends of the wall plates, about 10 cm below the joists; needs packing to screw into'));
+sbox('soffit',-0.072,SL+0.072,SW+0.072,SW+0.20,sofB,0.015,I('Side soffit','Flush under the ends of the wall plates, about 10 cm below the joists; needs packing to screw into'));
+const ventI=I('Vent gap with insect mesh','Air in at the low end and out at the high end, in every joist bay');
 sbox('roofvent',-0.29,-0.26,0,SW,x=>yb(x)-0.1165,0.0165,ventI,OUT.none,ventMat);
 sbox('roofvent',4.16,4.19,0,SW,x=>yb(x)-0.1165,0.0165,ventI,OUT.none,ventMat);
-const bafI=I('Vindplade','Holder isoleringen tilbage ved væglinjen og sikrer en fri luftspalte på ca. 7–9 cm over den');
+const bafI=I('Eaves baffle','Holds the insulation back at the wall line and keeps a clear air gap of about 7–9 cm above it');
 for(let k=0;k<5;k++){
   const z0=ZC[k]+0.0225, z1=ZC[k+1]-0.0225;
   [[0.10,0.112],[SL-0.112,SL-0.10]].forEach(([a,b])=>{
@@ -547,12 +558,12 @@ for(let k=0;k<5;k++){
 }
 
 // ---------- active ventilation ----------
-const inI=I('Friskluftrist','Lav placering i bagvæggen ved den høje ende, diagonalt fra udsugningen; insektnet på ydersiden');
+const inI=I('Fresh-air vent','Low in the back wall at the high end, diagonally across from the extractor; insect mesh on the outside');
 box('fan',2.92,3.08,0.22,0.38,-0.056,-0.044,inI,OUT.back);
 box('fan',2.92,3.08,0.22,0.38,0.10,0.112,inI);
 const di=addMesh('fan',new THREE.CylinderGeometry(0.05,0.05,0.144,20),V(3.0,0.30,0.028),0,inI); di.rotation.x=Math.PI/2;
-const fanI=I('Udsugningsventilator','Højt i væggen i den lave ende, over arbejdsbordet og diagonalt fra friskluftristen; med hygrostat, så den kun kører ved høj luftfugtighed');
-const fgI=I('Udvendig rist','Med insektnet og selvlukkende spjæld');
+const fanI=I('Extractor fan','High in the wall at the low end, above the workbench and diagonally across from the fresh-air vent; with a humidistat, so it only runs when humidity is high');
+const fgI=I('External grille','With insect mesh and a self-closing flap');
 box('fan',-0.056,-0.044,1.615,1.785,1.915,2.085,fgI,OUT.low);
 [1.65,1.70,1.75].forEach(y=>box('fan',-0.062,-0.056,y-0.006,y+0.006,1.925,2.075,fgI,OUT.low));
 box('fan',0.10,0.16,1.61,1.79,1.91,2.09,fanI);
@@ -572,17 +583,17 @@ function arrowPath(pts,info,exY){
     [sh,c].forEach(m=>{ m.castShadow=false; m.userData.exY=exY; });
   }
 }
-const roofAirI=I('Luft over isoleringen','Ind gennem ventilationsspalten i den lave ende, op gennem spærfaget og ud i den høje ende');
+const roofAirI=I('Air above the insulation','In through the vent gap at the low end, up through the joist bay and out at the high end');
 for(let k=0;k<5;k++){
   const zb=(ZC[k]+ZC[k+1])/2;
   arrowPath([V(-0.275,yb(-0.275)-0.33,zb),V(-0.275,yb(-0.275)-0.05,zb),V(0.0,yb(0)+0.16,zb),V(SL,yb(SL)+0.16,zb),V(4.175,yb(4.175)-0.05,zb),V(4.175,yb(4.175)-0.33,zb)],roofAirI,1.55);
 }
-const roomAirI=I('Luftstrøm i skuret','Frisk luft ind lavt i bagvæggen ved den høje ende og ud gennem udsugningen højt over arbejdsbordet');
+const roomAirI=I('Airflow in the shed','Fresh air in low in the back wall at the high end and out through the extractor high above the workbench');
 arrowPath([V(3.0,0.30,-0.25),V(3.0,0.34,0.45),V(1.9,0.95,1.2),V(0.45,1.62,1.9),V(-0.20,1.70,2.0)],roomAirI,0);
 
 // ---------- door ----------
-const frI=I('Dørkarm','Sat på plastklodser og en fugtspærre');
-const lfI=I('Dørblad','Udadgående isoleret dør med glas, karm ca. 105 cm');
+const frI=I('Door frame','Set on plastic packers and a damp-proof course');
+const lfI=I('Door leaf','Outward-opening insulated door with glass, frame about 105 cm');
 box('door',DOOR[0]+0.01,DOOR[0]+0.055,0.03,1.995,SW-0.10,SW,frI,OUT.front);
 box('door',DOOR[1]-0.055,DOOR[1]-0.01,0.03,1.995,SW-0.10,SW,frI,OUT.front);
 box('door',DOOR[0]+0.01,DOOR[1]-0.01,1.95,1.995,SW-0.10,SW,frI,OUT.front);
@@ -591,20 +602,20 @@ box('door',lx0,lx1,0.035,1.05,lz0,lz1,lfI,OUT.front);
 box('door',lx0,lx1,1.80,1.948,lz0,lz1,lfI,OUT.front);
 box('door',lx0,lx0+0.10,1.05,1.80,lz0,lz1,lfI,OUT.front);
 box('door',lx1-0.10,lx1,1.05,1.80,lz0,lz1,lfI,OUT.front);
-box('door',lx0+0.10,lx1-0.10,1.05,1.80,SW-0.045,SW-0.035,I('Termorude','Valgfrit glas i den øverste halvdel'),OUT.front,glassMat);
-box('door',DOOR[0]+0.01,DOOR[1]-0.01,0,0.03,SW-0.12,SW+0.02,I('Bundstykke i aluminium','Suger ikke vand fra fliserne'),OUT.front,steelMat);
-box('door',lx1-0.14,lx1-0.11,1.0,1.03,SW-0.015,SW+0.03,I('Dørhåndtag',''),OUT.front,steelMat);
+box('door',lx0+0.10,lx1-0.10,1.05,1.80,SW-0.045,SW-0.035,I('Double glazing','Optional glass in the upper half'),OUT.front,glassMat);
+box('door',DOOR[0]+0.01,DOOR[1]-0.01,0,0.03,SW-0.12,SW+0.02,I('Aluminium threshold','Does not draw water from the paving'),OUT.front,steelMat);
+box('door',lx1-0.14,lx1-0.11,1.0,1.03,SW-0.015,SW+0.03,I('Door handle',''),OUT.front,steelMat);
 
 // ---------- gutter, outlet and downpipe ----------
 const GX=-0.415, GY=yb(-0.30)+0.195, GR=0.065, GZ0=-0.25, GZ1=SW+0.25, DZ=0.15;
-const gutI=I('Tagrende, lav ende','Halvrund rende med svagt fald mod afløbet ved hjørnet');
+const gutI=I('Gutter, low end','Half-round gutter with a slight fall towards the outlet at the corner');
 const gm=addMesh('gutter',new THREE.CylinderGeometry(GR,GR,GZ1-GZ0,28,1,true,-Math.PI/2,Math.PI),V(GX,GY,(GZ0+GZ1)/2),0,gutI,OUT.low);
 gm.rotation.x=Math.PI/2;
 [GZ0,GZ1].forEach(z=>{
-  const c=addMesh('gutter',new THREE.CylinderGeometry(GR,GR,0.004,28,1,false,-Math.PI/2,Math.PI),V(GX,GY,z),0,I('Endebund','Lukker renden i enden'),OUT.low);
+  const c=addMesh('gutter',new THREE.CylinderGeometry(GR,GR,0.004,28,1,false,-Math.PI/2,Math.PI),V(GX,GY,z),0,I('Stop end','Closes the end of the gutter'),OUT.low);
   c.rotation.x=Math.PI/2;
 });
-const bead=addMesh('gutter',new THREE.CylinderGeometry(0.006,0.006,GZ1-GZ0,10),V(GX-GR,GY,(GZ0+GZ1)/2),0,I('Rendens forkant','Oprullet kant, holdes af rendejernet'),OUT.low);
+const bead=addMesh('gutter',new THREE.CylinderGeometry(0.006,0.006,GZ1-GZ0,10),V(GX-GR,GY,(GZ0+GZ1)/2),0,I('Gutter front edge','Rolled bead, held by the gutter bracket'),OUT.low);
 bead.rotation.x=Math.PI/2;
 function pipe(layer,a,b,r,info,out){
   const d=new THREE.Vector3().subVectors(b,a), len=d.length();
@@ -614,24 +625,24 @@ function pipe(layer,a,b,r,info,out){
 function joint(layer,p,r,info,out){ return addMesh(layer,new THREE.SphereGeometry(r,20,12),p,0,info,out); }
 const PR=0.035, PX=-0.10;
 const p0=V(GX,GY-GR+0.01,DZ), p1=V(GX,1.90,DZ), p2=V(PX,1.90-(PX-GX),DZ), p3=V(PX,0.32,DZ), p4=V(PX-0.12,0.20,DZ);
-addMesh('gutter',new THREE.CylinderGeometry(0.045,0.04,0.05,20),V(GX,GY-GR-0.015,DZ),0,I('Afløbsstuds','Under renden ved hjørnet'),OUT.low);
-pipe('gutter',p0,p1,PR,I('Nedløbsrør','Lodret stykke fra afløbet ned under sternbrættet'),OUT.low);
-joint('gutter',p1,PR,I('Bøjning 45°','Første bøjning i svanehalsen'),OUT.low);
-pipe('gutter',p1,p2,PR,I('Svanehals','To bøjninger på 45° fører røret ind til væggen under udhænget'),OUT.low);
-joint('gutter',p2,PR,I('Bøjning 45°','Anden bøjning i svanehalsen'),OUT.low);
-pipe('gutter',p2,p3,PR,I('Nedløbsrør','Langs væggen, ca. 2 cm fra beklædningen, ned til regnvandstønden'),OUT.low);
-joint('gutter',p3,PR,I('Udløbsbøjning','Leder vandet ud i tønden eller væk fra væggen'),OUT.low);
-pipe('gutter',p3,p4,PR,I('Udløbsbøjning','Leder vandet ud i tønden eller væk fra væggen'),OUT.low);
+addMesh('gutter',new THREE.CylinderGeometry(0.045,0.04,0.05,20),V(GX,GY-GR-0.015,DZ),0,I('Outlet','Under the gutter at the corner'),OUT.low);
+pipe('gutter',p0,p1,PR,I('Downpipe','Vertical piece from the outlet down below the fascia'),OUT.low);
+joint('gutter',p1,PR,I('45° bend','First bend of the offset'),OUT.low);
+pipe('gutter',p1,p2,PR,I('Offset','Two 45° bends bring the pipe in to the wall under the overhang'),OUT.low);
+joint('gutter',p2,PR,I('45° bend','Second bend of the offset'),OUT.low);
+pipe('gutter',p2,p3,PR,I('Downpipe','Along the wall, about 2 cm from the cladding, down to the water butt'),OUT.low);
+joint('gutter',p3,PR,I('Shoe','Directs the water into the butt or away from the wall'),OUT.low);
+pipe('gutter',p3,p4,PR,I('Shoe','Directs the water into the butt or away from the wall'),OUT.low);
 
 // ---------- gutter hangers and pipe clips ----------
-const hangI=I('Rendejern','Skrues på sternbrættet ca. hver 60 cm; afstand efter producentens anvisning');
+const hangI=I('Gutter bracket','Screwed to the fascia about every 60 cm; spacing as the manufacturer specifies');
 for(let z=-0.15;z<=SW+0.16;z+=0.60){
   const sh=new THREE.Shape(); sh.absarc(0,0,GR+0.005,Math.PI,2*Math.PI,false); sh.absarc(0,0,GR+0.001,2*Math.PI,Math.PI,true);
   addMesh('gutterhw',new THREE.ExtrudeGeometry(sh,{depth:0.025,bevelEnabled:false}),V(GX,GY,z-0.0125),0,hangI,OUT.low);
   box('gutterhw',-0.354,-0.351,GY-0.005,GY+0.02,z-0.0125,z+0.0125,hangI,OUT.low);
   box('gutterhw',GX-GR-0.010,GX-GR+0.004,GY-0.004,GY+0.008,z-0.0125,z+0.0125,hangI,OUT.low);
 }
-const clipI=I('Rørholder','Holder nedløbsrøret ca. 2 cm fra beklædningen');
+const clipI=I('Pipe clip','Holds the downpipe about 2 cm from the cladding');
 [1.2,0.6].forEach(y=>{
   const t=addMesh('gutterhw',new THREE.TorusGeometry(PR+0.004,0.004,8,28),V(PX,y,DZ),0,clipI,OUT.low);
   t.rotation.x=Math.PI/2;
@@ -679,8 +690,8 @@ function hlMat(m){
 const info=document.getElementById('info');
 let hover=null;
 function showInfo(i,cx,cy){
-  info.innerHTML=''; const b=document.createElement('b'); b.textContent=i.t; info.appendChild(b);
-  if(i.d){ const s=document.createElement('span'); s.textContent=i.d; info.appendChild(s); }
+  info.innerHTML=''; const b=document.createElement('b'); b.textContent=tr(i.t); info.appendChild(b);
+  if(i.d){ const s=document.createElement('span'); s.textContent=tr(i.d); info.appendChild(s); }
   info.hidden=false;
   const r=stage.getBoundingClientRect(); const w=info.offsetWidth, h=info.offsetHeight;
   let x=cx-r.left+14, y=cy-r.top+14;
@@ -799,77 +810,77 @@ document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',(
 // ---------- build guide ----------
 const ROOF=['deck','drip','verge','hightrim','felt1','bead'];
 const STEPS=[
- {t:'Forbered og ryd',add:['ground','frame','clad','screen'],cam:'iso',
-  x:'Fjern det gamle tag: plastpladerne, de opklodsede spær, klodserne og de forlængede remme med bladsamlinger. Tjek stolper og gammel rem for råd og løse samlinger, især i hjørnet ved døren. Skær et bånd på 20–30 cm af den indvendige OSB øverst, så du kan komme til remmen og stolpetoppene.',
-  p:[],w:['Koben','Dyksav eller rundsav','Vaterpas','Stige'],
-  n:'Mål dine 4x4 og remmens højde, inden du bestiller. Højderne i modellen regner med 10 cm.'},
- {t:'Nye remme og overligger',add:['beams'],cam:'iso',
-  x:'Lav ende: én ny 4x4 oven på den gamle rem. Høj ende: to 4x4, hvor kun den øverste forlænges 20 cm ud til hver side. Affas oversiden i taghældningen (≈1,7°), så spærene ligger plant. Skær den gamle rem over døren ud mellem stolperne, og læg den nye overligger helt ud til hjørnet, så den hviler på stumperne over stolperne i begge ender. Den nederste rem i den høje ende støder op mod overliggeren.',
-  p:['2 × 4x4, ca. 310 cm','1 × 4x4, ca. 260 cm','1 × 4x4, ca. 130 cm','Konstruktionsskruer'],w:['Elhøvl','Skruemaskine','Vaterpas'],
-  n:'Skru de stablede 4x4 sammen hver 30–40 cm, så de virker som én bjælke.'},
- {t:'Læg spærene',add:['joists'],cam:'iso',
-  x:'Afkort seks spær fra 480 til 450 cm. Læg dem med 53,1 cm c/c, de yderste i flugt med de lange vægge, så de rager 30 cm ud i den lave ende og 64 cm i den høje.',
-  p:['6 × spær 45×195 C24, 480 cm'],w:['Rundsav','Målebånd','Vinkel'],
-  n:'Få dimensionen bekræftet af trælasten eller en statiker, inden du bestiller.'},
- {t:'Kantspær og klodser',add:['ladder'],cam:'iso',
-  x:'Sæt et kantspær 20 cm uden for hver lang væg, båret af de forlængede remme. Forbind det med det yderste spær med klodser hver 57,6 cm og én over hver væglinje.',
-  p:['2 × 45×195, 480 cm','14 × klodser 45×195, 15,5 cm'],w:['Rundsav','Skruemaskine'],
-  n:'Afskæringerne fra spærene giver to klodser hver.'},
- {t:'Beslag og hulbånd',add:['beslag'],cam:'high',
-  x:'Fastgør hvert spær og kantspær til remmene med vinkelbeslag. Sæt hulbånd fra de nye remme ned over den gamle rem og ind i stolperne i begge ender, så vindsuget føres ned i væggen.',
-  p:['28 × vinkelbeslag','Hulbånd, ca. 3 m','Kamsøm'],w:['Hammer','Skruemaskine'],
-  n:'Brug det antal kamsøm, beslagproducenten angiver.'},
- {t:'OSB-underlag',add:['deck'],cam:'iso',
-  x:'Læg 18 mm OSB/3 med not og fer på spær og kantspær med forskudte samlinger, og skru i hvert spær.',
-  p:['OSB/3 18 mm, not og fer, ca. 15 m²','Skruer'],w:['Rundsav','Skruemaskine','Retskede'],
-  n:'Højst ±3 mm afvigelse på en 1 m retskede, og ingen spring over 3 mm mellem pladerne.'},
- {t:'Sternbrædder og vindskeder',add:['fascia'],cam:'iso',
-  x:'Montér de dobbelte brædder på 25 mm. Det nederste skjuler remmenes ender, og det øverste flugter med oversiden af OSB’en. I hjørnerne stødes lagene, så hvert lag mødes i flugt.',
-  p:['Brædder 25 mm, ca. 31 m i alt','Rustfri skruer'],w:['Rundsav','Skruemaskine'],
-  n:'Grundmal alle sider og endetræ inden montering.'},
- {t:'Rendejern og rørholdere',add:['gutterhw'],cam:'low',
-  x:'Skru rendejernene på sternbrættet i den lave ende ca. hver 60 cm, med fald mod afløbet ved hjørnet. Sæt rørholderne på væggen til nedløbsrøret.',
-  p:['6 × rendejern','2 × rørholdere'],w:['Snor eller laser','Skruemaskine'],
-  n:'Afstand og fald efter tagrendeproducentens anvisning.'},
- {t:'Fodblik og kantprofiler',add:['drip','verge','hightrim'],cam:'iso',
-  x:'Skru fodblikket i den lave ende og 45°-kantprofilerne langs siderne og den høje ende direkte på OSB’en. Profilerne går 5–6 cm ned over vindskeder og sternbræt, op over kanten og 45° ned på taget. Stykkerne overlapper ca. 5 cm, og hjørnerne lukkes.',
-  p:['Fodblik, ca. 3,2 m','45°-kantprofil, ca. 12,5 m','Hjørnestykker'],w:['Pladesaks','Skruemaskine']},
- {t:'Tagpap, 1 lag',add:['felt1'],cam:'iso',
-  x:'Rul den selvklæbende ét-lags tagpap ud i baner med 10 cm overlæg, ind over flangerne på fodblik og kantprofiler. Rul samlingerne grundigt efter.',
-  p:['Selvklæbende ét-lags tagpap, ca. 16 m²'],w:['Tagrulle','Hobbykniv'],
-  n:'Tjek at produktet er godkendt som ét-lags system ved en hældning på ca. 3 %, og hvilken minimumstemperatur klæbningen kræver.'},
- {t:'Tætningsfuge',add:['bead'],cam:'iso',
-  x:'Luk overgangen mellem tagpappens kant og profilerne med en fuge af tagpapklæber eller bitumenfuge langs siderne, den høje ende og på fodblikket.',
-  p:['Tagpapklæber eller bitumenfuge'],w:['Fugepistol']},
- {t:'Tagrende og nedløb',add:['gutter'],cam:'low',
-  x:'Klik tagrenden i rendejernene, sæt endebunde og afløb på, og før nedløbsrøret i en svanehals ind til væggen og ned til regnvandstønden.',
-  p:['Tagrende, ca. 3,2 m','2 × endebund','Afløbsstuds','2 × bøjning 45°','Nedløbsrør, ca. 2 m','Udløbsbøjning'],w:['Nedstryger eller fin sav']},
- {t:'Udfyldning og frise',add:['infill','fbk','frieze'],cam:'door',
-  x:'Sæt udfyldningsstolper mellem remmen og det yderste spær, og luk trekanten med 12 mm OSB. Forsegl endetræet på de gamle brædder, og montér lægter og frisebrædder, der går 2,5 cm ned over den gamle beklædning med drypnæse.',
-  p:['45×95 til stolper','OSB/3 12 mm','Lægter ca. 38 mm','Frisebrædder','Insektnet'],w:['Rundsav','Skruemaskine','Hæftepistol']},
- {t:'Underbeklædning og ventilation',add:['soffit','roofvent'],cam:'under',
-  x:'Sæt opklodsning under spær og klodser, og beklæd udhænget i flugt under remmenes ender. Lad en ventilationsspalte med insektnet stå åben i hver ende, i alle spærfag.',
-  p:['Underbeklædningsbrædder','Lister til opklodsning','Ventilationsspalte med insektnet'],w:['Rundsav','Skruemaskine'],
-  n:'Mal brædderne på alle sider, inden de monteres.'},
- {t:'Isolering og loft',add:['insul','ceiling'],hide:ROOF,cam:'top',
-  x:'Indefra: sæt vindplader ved begge væglinjer, og læg 100 mm isolering mellem spærene, eller op til ca. 145 mm, hvis skuret skal have varme. Hold mindst 45 mm luft over isoleringen, og beklæd loftet under spærene.',
-  p:['Isoleringsbatts 100 mm, ca. 9 m²','Loftbrædder eller plader','Lister til at holde isoleringen nede'],w:['Isoleringskniv','Skruemaskine'],
-  n:'Taget er skjult i dette trin, så du kan se ind.'},
- {t:'Ny dør',add:['door'],cam:'door',
-  x:'Sæt den nye dør med karm i den forhøjede åbning. Karmen skrues i stolperne og overliggeren og står på plastklodser og en fugtspærre over fliserne. Afslut med fugemasse under bundstykket og en vandnæse over døren.',
-  p:['Udadgående yderdør, karm ca. 105 cm','Plastklodser','Fugtspærre','Fugemasse'],w:['Vaterpas','Skruemaskine','Fugepistol']},
- {t:'Aktiv ventilation',add:['fan','airflow'],hide:['clad','screen'],cam:'iso',
-  x:'Sæt friskluftristen lavt i bagvæggen ved den høje ende og udsugningen højt i væggen over arbejdsbordet. Ventilatoren skal have hygrostat og tilsluttes af en elinstallatør.',
-  p:['Udsugningsventilator med hygrostat','Friskluftrist med insektnet','2 × vægrør'],w:['Hulsav','Skruemaskine'],
-  n:'Beklædningen er skjult i dette trin, så du kan se luftens vej.'},
- {t:'Færdig',add:[],hide:['airflow'],cam:'iso',
-  x:'Taget er færdigt. Tjek kantprofiler, fuger, tagrende og ventilation efter den første kraftige regn, og efterse maling på endetræ og samlinger.',
+ {t:'Prepare and clear',add:['ground','frame','clad','screen'],cam:'iso',
+  x:'Remove the old roof: the plastic sheets, the packed-up rafters, the blocks and the extended wall plates with their halving joints. Check the posts and old wall plate for rot and loose joints, especially in the corner by the door. Cut a 20–30 cm strip off the top of the inside OSB so you can reach the wall plate and the post tops.',
+  p:[],w:['Crowbar','Plunge saw or circular saw','Spirit level','Ladder'],
+  n:'Measure your 4x4s and the height of the wall plate before you order. The heights in the model assume 10 cm.'},
+ {t:'New wall plates and header',add:['beams'],cam:'iso',
+  x:'Low end: one new 4x4 on top of the old wall plate. High end: two 4x4s, where only the upper one extends 20 cm out to each side. Bevel the top to the roof pitch (≈1.7°) so the joists sit flat. Cut the old wall plate over the door out between the posts, and run the new header all the way to the corner so it rests on the stubs over the posts at both ends. The lower wall plate at the high end butts against the header.',
+  p:['2 × 4x4, about 310 cm','1 × 4x4, about 260 cm','1 × 4x4, about 130 cm','Structural screws'],w:['Power planer','Drill driver','Spirit level'],
+  n:'Screw the stacked 4x4s together every 30–40 cm so they act as one beam.'},
+ {t:'Lay the joists',add:['joists'],cam:'iso',
+  x:'Cut six joists from 480 to 450 cm. Lay them at 53.1 cm centres, the outer ones flush with the long walls, so they overhang 30 cm at the low end and 64 cm at the high end.',
+  p:['6 × joists 45×195 C24, 480 cm'],w:['Circular saw','Tape measure','Square'],
+  n:'Have the timber merchant or a structural engineer confirm the size before you order.'},
+ {t:'Fly rafters and blocking',add:['ladder'],cam:'iso',
+  x:'Fit a fly rafter 20 cm outside each long wall, carried by the extended wall plates. Join it to the outer joist with blocking every 57.6 cm and one over each wall line.',
+  p:['2 × 45×195, 480 cm','14 × blocks 45×195, 15.5 cm'],w:['Circular saw','Drill driver'],
+  n:'The offcuts from the joists give two blocks each.'},
+ {t:'Brackets and straps',add:['beslag'],cam:'high',
+  x:'Fix every joist and fly rafter to the wall plates with angle brackets. Run perforated strap from the new wall plates down over the old one and into the posts at both ends, so wind uplift is carried down into the wall.',
+  p:['28 × angle brackets','Perforated strap, about 3 m','Connector nails'],w:['Hammer','Drill driver'],
+  n:'Use the number of connector nails the bracket manufacturer specifies.'},
+ {t:'OSB deck',add:['deck'],cam:'iso',
+  x:'Lay 18 mm tongue-and-groove OSB/3 on the joists and fly rafters with staggered joints, and screw into every joist.',
+  p:['OSB/3 18 mm, tongue and groove, about 15 m²','Screws'],w:['Circular saw','Drill driver','Straightedge'],
+  n:'No more than ±3 mm deviation over a 1 m straightedge, and no steps over 3 mm between sheets.'},
+ {t:'Fascia and bargeboards',add:['fascia'],cam:'iso',
+  x:'Fit the double 25 mm boards. The lower one hides the ends of the wall plates, and the upper one is flush with the top of the OSB. At the corners the layers are butted so each layer meets flush.',
+  p:['Boards 25 mm, about 31 m in total','Stainless screws'],w:['Circular saw','Drill driver'],
+  n:'Prime all faces and end grain before fitting.'},
+ {t:'Gutter brackets and pipe clips',add:['gutterhw'],cam:'low',
+  x:'Screw the gutter brackets to the fascia at the low end about every 60 cm, with a fall towards the outlet at the corner. Fit the pipe clips to the wall for the downpipe.',
+  p:['6 × gutter brackets','2 × pipe clips'],w:['String line or laser','Drill driver'],
+  n:'Spacing and fall as the gutter manufacturer specifies.'},
+ {t:'Drip edge and edge trims',add:['drip','verge','hightrim'],cam:'iso',
+  x:'Screw the drip edge at the low end and the 45° edge trims along the sides and the high end directly to the OSB. The trims run 5–6 cm down over the bargeboards and fascia, up over the edge and 45° down onto the roof. Pieces overlap about 5 cm, and the corners are closed.',
+  p:['Drip edge, about 3.2 m','45° edge trim, about 12.5 m','Corner pieces'],w:['Tin snips','Drill driver']},
+ {t:'Roofing felt, 1 layer',add:['felt1'],cam:'iso',
+  x:'Roll out the self-adhesive single-layer felt in strips with 10 cm overlap, over the flanges of the drip edge and edge trims. Roll the seams down firmly.',
+  p:['Self-adhesive single-layer felt, about 16 m²'],w:['Seam roller','Utility knife'],
+  n:'Check that the product is approved as a single-layer system at a pitch of about 3 %, and what minimum temperature the adhesive needs.'},
+ {t:'Sealant bead',add:['bead'],cam:'iso',
+  x:'Seal the joint between the edge of the felt and the trims with a bead of felt adhesive or bitumen sealant along the sides, the high end and on the drip edge.',
+  p:['Felt adhesive or bitumen sealant'],w:['Caulking gun']},
+ {t:'Gutter and downpipe',add:['gutter'],cam:'low',
+  x:'Clip the gutter into the brackets, fit the stop ends and outlet, and run the downpipe in an offset to the wall and down to the water butt.',
+  p:['Gutter, about 3.2 m','2 × stop ends','Outlet','2 × 45° bends','Downpipe, about 2 m','Shoe'],w:['Hacksaw or fine-tooth saw']},
+ {t:'Infill and frieze',add:['infill','fbk','frieze'],cam:'door',
+  x:'Fit infill studs between the wall plate and the outer joist, and close the triangle with 12 mm OSB. Seal the end grain of the old boards, and fit battens and frieze boards that lap 2.5 cm down over the old cladding with a drip edge.',
+  p:['45×95 for studs','OSB/3 12 mm','Battens about 38 mm','Frieze boards','Insect mesh'],w:['Circular saw','Drill driver','Staple gun']},
+ {t:'Soffit and ventilation',add:['soffit','roofvent'],cam:'under',
+  x:'Fit packing under the joists and blocking, and clad the overhang flush under the ends of the wall plates. Leave a vent gap with insect mesh open at each end, in every joist bay.',
+  p:['Soffit boards','Battens for packing','Vent gap with insect mesh'],w:['Circular saw','Drill driver'],
+  n:'Paint the boards on all faces before fitting them.'},
+ {t:'Insulation and ceiling',add:['insul','ceiling'],hide:ROOF,cam:'top',
+  x:'From inside: fit eaves baffles at both wall lines, and lay 100 mm of insulation between the joists, or up to about 145 mm if the shed will be heated. Keep at least 45 mm of air above the insulation, and line the ceiling under the joists.',
+  p:['Insulation batts 100 mm, about 9 m²','Ceiling boards or sheets','Battens to hold the insulation down'],w:['Insulation knife','Drill driver'],
+  n:'The roof is hidden in this step so you can see inside.'},
+ {t:'New door',add:['door'],cam:'door',
+  x:'Fit the new door and frame in the raised opening. The frame is screwed to the posts and header and stands on plastic packers and a damp-proof course above the paving. Finish with sealant under the threshold and a drip moulding over the door.',
+  p:['Outward-opening exterior door, frame about 105 cm','Plastic packers','Damp-proof course','Sealant'],w:['Spirit level','Drill driver','Caulking gun']},
+ {t:'Active ventilation',add:['fan','airflow'],hide:['clad','screen'],cam:'iso',
+  x:'Fit the fresh-air vent low in the back wall at the high end and the extractor high in the wall above the workbench. The fan needs a humidistat and must be connected by an electrician.',
+  p:['Extractor fan with humidistat','Fresh-air vent with insect mesh','2 × wall sleeves'],w:['Hole saw','Drill driver'],
+  n:'The cladding is hidden in this step so you can see the air\'s path.'},
+ {t:'Done',add:[],hide:['airflow'],cam:'iso',
+  x:'The roof is finished. Check the edge trims, seals, gutter and ventilation after the first heavy rain, and inspect the paint on end grain and joints.',
   p:[],w:[]},
 ];
 VIEWS.under=[V(-3.0,0.7,4.6),V(0.3,2.0,1.35)];
 const guide=document.getElementById('guide'), gProg=document.getElementById('gProg');
 let gi=-1, saved=null;
-STEPS.forEach((st,i)=>{ const b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label','Trin '+(i+1)+': '+st.t); b.addEventListener('click',()=>{ gi=i; renderStep(); }); gProg.appendChild(b); });
+STEPS.forEach((st,i)=>{ const b=document.createElement('button'); b.type='button'; b.addEventListener('click',()=>{ gi=i; renderStep(); }); gProg.appendChild(b); });
 function setStepHL(ids){
   LAYERS.forEach(l=>{ const on=ids.includes(l.id);
     layerMats[l.id].forEach(o=>{ if(!o.em) return;
@@ -888,15 +899,23 @@ function renderStep(){
   setStepHL(st.add);
   const v=VIEWS[st.cam]; if(v) flyTo(v[0],v[1]);
   document.getElementById('gNum').textContent=gi+1;
-  document.getElementById('gOf').textContent='Trin '+(gi+1)+' af '+STEPS.length;
-  document.getElementById('gTitle').textContent=st.t;
-  document.getElementById('gText').textContent=st.x;
-  document.getElementById('gParts').innerHTML=chips('Du skal bruge',st.p)+chips('Værktøj',st.w);
-  const note=document.getElementById('gNote'); note.textContent=st.n||''; note.hidden=!st.n;
+  stepText();
   [...gProg.children].forEach((b,i)=>{ b.className=i<gi?'done':(i===gi?'cur':''); });
   document.getElementById('gPrev').disabled=gi===0;
-  document.getElementById('gNext').textContent=gi===STEPS.length-1?'Afslut':'Næste';
 }
+function stepText(){
+  [...gProg.children].forEach((b,i)=>b.setAttribute('aria-label',stepOf(i+1)+': '+tr(STEPS[i].t)));
+  if(gi<0) return;
+  const st=STEPS[gi];
+  document.getElementById('gOf').textContent=stepOf(gi+1,STEPS.length);
+  document.getElementById('gTitle').textContent=tr(st.t);
+  document.getElementById('gText').textContent=tr(st.x);
+  document.getElementById('gParts').innerHTML=chips(tr('You need'),st.p.map(tr))+chips(tr('Tools'),st.w.map(tr));
+  const note=document.getElementById('gNote'); note.textContent=st.n?tr(st.n):''; note.hidden=!st.n;
+  document.getElementById('gNext').textContent=tr(gi===STEPS.length-1?'Finish':'Next');
+}
+function stepOf(n,m){ return LANG==='da'?('Trin '+n+(m?' af '+m:'')):('Step '+n+(m?' of '+m:'')); }
+stepText();
 function startGuide(){
   saved={vis:Object.assign({},state),ex:+ex.value};
   setExplode(0); gi=0; guide.hidden=false; document.body.classList.add('guiding');
@@ -911,66 +930,73 @@ function endGuide(){
 document.getElementById('guideBtn').addEventListener('click',startGuide);
 document.getElementById('qstart').addEventListener('click',startGuide);
 
-// ---------- indkøbsliste ----------
+// ---------- shopping list ----------
 (function(){
   const U='https://www.10-4.dk/varer/byggematerialer/';
   const L=[
-    {cat:'Konstruktion',items:[
-      {n:'Spærtræ C24 høvlet 45×195, 480 cm',q:9,u:'stk',p:216,url:U+'trae/spaertrae/45x195mm-hovlet-spaertrae',note:'6 bjælker, 2 vindskedespær, 1 til mellemstykker. 45 kr/m.'},
-      {n:'Stolpe 100×100 dansk gran C18, 360 cm',q:2,u:'stk',p:158.40,url:U+'trae/stolper/100x100x3600mm-stolper-c18-9142877',note:'Remme 310 cm ved lav og høj ende. Ubehandlet, så synlige ender skal males.'},
-      {n:'Stolpe 100×100 dansk gran C18, 420 cm',q:1,u:'stk',p:184.80,url:U+'trae/stolper/100x100x4200mm-dansk-gran-c18-9142878',note:'Nederste rem 260 cm + dørhammer 130 cm.'},
-      {n:'NPI OSB/3 TG2 18 mm, fer og not, 122×244',q:6,u:'plade',p:360,url:U+'byggeplader/osb-plader/npi-osb-3-gulv-tag-tg2-1879404',note:'Tagdæk ca. 14 m² plus spild.'},
-      {n:'NPI OSB/3 S/E 11 mm, 122×244',q:5,u:'plade',p:169,url:U+'byggeplader/osb-plader/NPI-OSB-3-byggeplade-S-E-1935711',note:'4 til loft, 1 til trekanterne. Modellen siger 12 mm; 11 mm var det nærmeste, jeg fandt.'}
+    {cat:'Structure',items:[
+      {n:'Planed C24 joist timber 45×195, 480 cm',q:9,u:'pcs',p:216,url:U+'trae/spaertrae/45x195mm-hovlet-spaertrae',note:'6 joists, 2 fly rafters, 1 for blocking. 45 kr/m.'},
+      {n:'Post 100×100 Danish spruce C18, 360 cm',q:2,u:'pcs',p:158.40,url:U+'trae/stolper/100x100x3600mm-stolper-c18-9142877',note:'Wall plates 310 cm at the low and high ends. Untreated, so visible ends must be painted.'},
+      {n:'Post 100×100 Danish spruce C18, 420 cm',q:1,u:'pcs',p:184.80,url:U+'trae/stolper/100x100x4200mm-dansk-gran-c18-9142878',note:'Lower wall plate 260 cm + door header 130 cm.'},
+      {n:'NPI OSB/3 TG2 18 mm, tongue and groove, 122×244',q:6,u:'sheets',p:360,url:U+'byggeplader/osb-plader/npi-osb-3-gulv-tag-tg2-1879404',note:'Roof deck about 14 m² plus waste.'},
+      {n:'NPI OSB/3 S/E 11 mm, 122×244',q:5,u:'sheets',p:169,url:U+'byggeplader/osb-plader/NPI-OSB-3-byggeplade-S-E-1935711',note:'4 for the ceiling, 1 for the triangles. The model says 12 mm; 11 mm was the closest I found.'}
     ]},
-    {cat:'Isolering',items:[
-      {n:'Rockwool Flexibatts 37, 95 mm, 4,47 m²/pk',q:3,u:'pk',p:241,url:U+'isolering/rockwool-isolering/flexibatts/rockwool-flexibatts-37-1939636',note:'Ingen 100 mm fundet. Batts er 570 mm brede, fagene 486 mm, så de skal skæres.'},
-      {n:'Vindstop ved skunk',q:10,u:'stk',p:null,note:'Ikke prissat.'}
+    {cat:'Insulation',items:[
+      {n:'Rockwool Flexibatts 37, 95 mm, 4.47 m²/pack',q:3,u:'packs',p:241,url:U+'isolering/rockwool-isolering/flexibatts/rockwool-flexibatts-37-1939636',note:'No 100 mm found. Batts are 570 mm wide and the bays 486 mm, so they must be cut.'},
+      {n:'Eaves baffles',q:10,u:'pcs',p:null,note:'Not priced.'}
     ]},
-    {cat:'Tag',items:[
-      {n:'Isola Selvbygger tagpap, 1×7 m',q:3,u:'rl',p:759,url:U+'tag/tagpap/isola-tagpap-selvbygger-sort-1279579',note:'Se advarslen om hældning nedenfor.'},
-      {n:'Icopal sternkapsel 5A 65 mm m/skrå kant, 1 m',q:13,u:'stk',p:42,url:U+'aluprofiler/alukapsel-og-sternkapsel/icopal-sternkapsel-5a-65mm-8577165',note:'Sider og høj ende, ca. 12,1 m. Tjek at profilen passer til detaljen.'},
-      {n:'Icopal tagfod 12, 1 m',q:4,u:'stk',p:29,url:U+'aluprofiler/tagfod/icopal-tagfod-12-4025326',note:'Lav ende, ca. 3,1 m.'},
-      {n:'Bitumen-fugemasse',q:2,u:'patron',p:null,note:'Ikke prissat.'}
+    {cat:'Roof',items:[
+      {n:'Isola Selvbygger roofing felt, 1×7 m',q:3,u:'rolls',p:759,url:U+'tag/tagpap/isola-tagpap-selvbygger-sort-1279579',note:'See the pitch warning below.'},
+      {n:'Icopal fascia trim 5A 65 mm with angled edge, 1 m',q:13,u:'pcs',p:42,url:U+'aluprofiler/alukapsel-og-sternkapsel/icopal-sternkapsel-5a-65mm-8577165',note:'Sides and high end, about 12.1 m. Check that the trim fits the detail.'},
+      {n:'Icopal drip edge 12, 1 m',q:4,u:'pcs',p:29,url:U+'aluprofiler/tagfod/icopal-tagfod-12-4025326',note:'Low end, about 3.1 m.'},
+      {n:'Bitumen sealant',q:2,u:'tubes',p:null,note:'Not priced.'}
     ]},
-    {cat:'Kanter og udhæng',items:[
-      {n:'Stern- og vindskedebrædder 25 mm, dobbelt',q:31,u:'lbm',p:null,note:'Ikke prissat. Ca. 15,2 m omkreds × 2 lag.'},
-      {n:'Underbeklædning til udhæng, malet hvid',q:5,u:'m²',p:null,note:'Ikke prissat.'},
-      {n:'Frise: lister ca. 38 mm + insektnet',q:11,u:'lbm',p:null,note:'Ikke prissat.'},
-      {n:'Ventilationsriste med insektnet',q:10,u:'stk',p:null,note:'Ikke prissat. Hvert fag i begge ender.'}
+    {cat:'Edges and overhang',items:[
+      {n:'Fascia and bargeboards 25 mm, double',q:31,u:'m',p:null,note:'Not priced. About 15.2 m perimeter × 2 layers.'},
+      {n:'Soffit boards for the overhang, painted white',q:5,u:'m²',p:null,note:'Not priced.'},
+      {n:'Frieze: battens about 38 mm + insect mesh',q:11,u:'m',p:null,note:'Not priced.'},
+      {n:'Vent grilles with insect mesh',q:10,u:'pcs',p:null,note:'Not priced. Every bay at both ends.'}
     ]},
-    {cat:'Tagrende',items:[
-      {n:'Plastmo tagrende nr. 10',q:1,u:'stk',p:237,url:U+'tag/tagrender/plastmo-tagrende-3mtr-8621179-20190515_085821',note:'237 kr er prisen for 3 m. Du skal bruge over 3,1 m, så vælg en længere længde.'},
-      {n:'Rendejern, endebunde, afløb, nedløb og svanehals',q:1,u:'sæt',p:null,note:'Ikke prissat. 10-4 har en tagrendeberegner.'}
+    {cat:'Gutter',items:[
+      {n:'Plastmo gutter no. 10',q:1,u:'pcs',p:237,url:U+'tag/tagrender/plastmo-tagrende-3mtr-8621179-20190515_085821',note:'237 kr is the price for 3 m. You need over 3.1 m, so pick a longer length.'},
+      {n:'Gutter brackets, stop ends, outlet, downpipe and offset',q:1,u:'set',p:null,note:'Not priced. 10-4 has a gutter calculator.'}
     ]},
-    {cat:'Beslag og skruer',items:[
-      {n:'Hulbånd, vinkelbeslag, konstruktionsskruer, søm',q:1,u:'sæt',p:null,note:'Ikke prissat.'}
+    {cat:'Brackets and screws',items:[
+      {n:'Perforated strap, angle brackets, structural screws, nails',q:1,u:'set',p:null,note:'Not priced.'}
     ]},
-    {cat:'Dør og el',items:[
-      {n:'Isoleret udadgående yderdør, karm ca. 105–106 cm',q:1,u:'stk',p:null,url:U+'dore/udhusdore',note:'Ikke prissat. Se udvalget af udhusdøre.'},
-      {n:'Ventilator m. hygrostat, spots IP44 m. sensor',q:1,u:'sæt',p:null,note:'Ikke prissat. Kræver elinstallatør.'}
+    {cat:'Door and electrics',items:[
+      {n:'Insulated outward-opening exterior door, frame about 105–106 cm',q:1,u:'pcs',p:null,url:U+'dore/udhusdore',note:'Not priced. See the range of shed doors.'},
+      {n:'Fan with humidistat, IP44 spotlights with sensor',q:1,u:'set',p:null,note:'Not priced. Needs an electrician.'}
     ]},
-    {cat:'Levering',items:[
-      {n:'Fragt, emner op til 7 m',q:1,u:'',p:1075,note:'Sats vist på en produktside hos 10-4. Butikkerne ligger i Jylland, så regn med levering. Tjek i kurven.'}
+    {cat:'Delivery',items:[
+      {n:'Freight, items up to 7 m',q:1,u:'',p:1075,note:'Rate shown on a 10-4 product page. The shops are in Jutland, so plan on delivery. Check in the basket.'}
     ]}
   ];
-  const fmt=v=>v.toLocaleString('da-DK',{minimumFractionDigits:0,maximumFractionDigits:2})+' kr.';
-  let tot=0,missing=0,h='';
-  L.forEach(c=>{
-    h+='<h3 class="s-cat">'+c.cat+'</h3><table class="s-tbl"><thead><tr><th>Vare</th><th class="n">Antal</th><th class="n">Stykpris</th><th class="n">I alt</th></tr></thead><tbody>';
-    c.items.forEach(i=>{
-      const name=i.url?'<a href="'+i.url+'" target="_blank" rel="noopener">'+i.n+'</a>':i.n;
-      let sp,st;
-      if(i.p==null){missing++;sp='<span class="s-na">–</span>';st='<span class="s-na">ikke prissat</span>';}
-      else{const s=i.p*i.q;tot+=s;sp=fmt(i.p);st=fmt(s);}
-      h+='<tr><td>'+name+(i.note?'<small>'+i.note+'</small>':'')+'</td><td class="n">'+i.q+(i.u?' '+i.u:'')+'</td><td class="n">'+sp+'</td><td class="n">'+st+'</td></tr>';
+  const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  const fmt=v=>LANG==='da'
+    ? v.toLocaleString('da-DK',{minimumFractionDigits:0,maximumFractionDigits:2})+' kr.'
+    : 'DKK '+v.toLocaleString('en-GB',{minimumFractionDigits:0,maximumFractionDigits:2});
+  renderShop=function(){
+    let tot=0,missing=0,h='';
+    L.forEach(c=>{
+      h+='<h3 class="s-cat">'+esc(tr(c.cat))+'</h3><table class="s-tbl"><thead><tr><th>'+tr('Item')+'</th><th class="n">'+tr('Qty')+'</th><th class="n">'+tr('Unit price')+'</th><th class="n">'+tr('Total')+'</th></tr></thead><tbody>';
+      c.items.forEach(i=>{
+        const n=esc(tr(i.n));
+        const name=i.url?'<a href="'+i.url+'" target="_blank" rel="noopener">'+n+'</a>':n;
+        let sp,st;
+        if(i.p==null){missing++;sp='<span class="s-na">–</span>';st='<span class="s-na">'+tr('not priced')+'</span>';}
+        else{const v=i.p*i.q;tot+=v;sp=fmt(i.p);st=fmt(v);}
+        h+='<tr><td>'+name+(i.note?'<small>'+esc(tr(i.note))+'</small>':'')+'</td><td class="n">'+i.q+(i.u?' '+esc(tr(i.u)):'')+'</td><td class="n">'+sp+'</td><td class="n">'+st+'</td></tr>';
+      });
+      h+='</tbody></table>';
     });
-    h+='</tbody></table>';
-  });
-  h+='<div class="s-tot"><span>Prissatte varer i alt</span><span>'+fmt(Math.round(tot))+'</span></div>';
-  h+='<p class="s-warn"><b>'+missing+' poster er ikke prissat</b>, så den samlede pris bliver højere.</p>';
-  h+='<p class="s-warn"><b>Hældning:</b> 10-4 angiver, at Isola Selvbygger kan bruges ned til 3°. Taget her har ca. 1,7°. Afklar det med Isola eller 10-4, før du køber pappet. Ellers skal der et andet system til, fx 2-lag.</p>';
-  h+='<ul class="s-notes"><li>18 mm OSB med fer og not koster 274,95 kr. hos Bauhaus mod 360 kr. hos 10-4.</li><li>10-4 giver mængderabat på flere varer, fx 7 % fra 20 OSB-plader.</li><li>Priserne ændrer sig. Tjek dem på siden, før du bestiller.</li></ul>';
-  document.getElementById('shopBody').innerHTML=h;
+    h+='<div class="s-tot"><span>'+tr('Priced items in total')+'</span><span>'+fmt(Math.round(tot))+'</span></div>';
+    h+='<p class="s-warn"><b>'+missing+' '+tr('items are not priced')+'</b>'+tr(', so the total will be higher.')+'</p>';
+    h+='<p class="s-warn"><b>'+tr('Pitch:')+'</b> '+esc(tr('10-4 states that Isola Selvbygger can be used down to 3°. This roof is about 1.7°. Clear it with Isola or 10-4 before you buy the felt. Otherwise a different system is needed, for example 2-layer.'))+'</p>';
+    h+='<ul class="s-notes">'+['18 mm tongue-and-groove OSB costs 274.95 kr at Bauhaus against 360 kr at 10-4.','10-4 gives volume discounts on several items, for example 7 % from 20 OSB sheets.','Prices change. Check them on the site before you order.'].map(t=>'<li>'+esc(tr(t))+'</li>').join('')+'</ul>';
+    document.getElementById('shopBody').innerHTML=h;
+  };
+  renderShop();
   const dlg=document.getElementById('shop');
   document.getElementById('shopBtn').addEventListener('click',()=>{ if(typeof dlg.showModal==='function') dlg.showModal(); else dlg.setAttribute('open',''); });
   document.getElementById('shopClose').addEventListener('click',()=>dlg.close?dlg.close():dlg.removeAttribute('open'));
@@ -981,7 +1007,7 @@ const gMin=document.getElementById('gMin');
 gMin.addEventListener('click',()=>{
   const min=guide.classList.toggle('min');
   gMin.setAttribute('aria-expanded',String(!min));
-  const lbl=min?'Vis hele vejledningen':'Minimér vejledningen';
+  const lbl=tr(min?'Show the full guide':'Minimise the guide');
   gMin.setAttribute('aria-label',lbl); gMin.title=lbl;
 });
 document.getElementById('gPrev').addEventListener('click',()=>{ if(gi>0){ gi--; renderStep(); } });
@@ -999,9 +1025,40 @@ pt.addEventListener('click',()=>{
   const collapsed=panel.classList.toggle('collapsed');
   document.getElementById('app').classList.toggle('pc',collapsed);
   pt.setAttribute('aria-expanded',String(!collapsed));
-  const lbl=collapsed?'Vis lag':'Skjul lag';
+  const lbl=tr(collapsed?'Show layers':'Hide layers');
   pt.setAttribute('aria-label',lbl); pt.title=lbl;
 });
+
+// ---------- static text translation ----------
+const SKIP=new Set(['gOf','gTitle','gText','gParts','gNote','gNext','gNum','exv','shopBody']);
+const ATTR_SKIP=new Set(['ptoggle','gMin']);
+const staticText=[], staticAttr=[];
+(function collect(root){
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT,{acceptNode(n){
+    if(n.nodeType===1){ if(n.id&&SKIP.has(n.id)||n.tagName==='SCRIPT'||n.tagName==='STYLE') return NodeFilter.FILTER_REJECT; return NodeFilter.FILTER_SKIP; }
+    return n.nodeValue.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP; }});
+  let n; while((n=w.nextNode())) staticText.push([n,n.nodeValue]);
+  root.querySelectorAll('[aria-label],[title]').forEach(el=>{
+    if(ATTR_SKIP.has(el.id)||el.closest('#gProg')) return;
+    ['aria-label','title'].forEach(a=>{ if(el.hasAttribute(a)) staticAttr.push([el,a,el.getAttribute(a)]); });
+  });
+})(document.body);
+function applyLang(){
+  document.documentElement.lang=LANG;
+  document.title=tr('Shed roof model');
+  staticText.forEach(([n,orig])=>{ const t=orig.trim(); n.nodeValue=orig.replace(t,tr(t)); });
+  staticAttr.forEach(([el,a,orig])=>el.setAttribute(a,tr(orig)));
+  const pc=panel.classList.contains('collapsed'); const pl=tr(pc?'Show layers':'Hide layers'); pt.setAttribute('aria-label',pl); pt.title=pl;
+  const gm=guide.classList.contains('min'); const gl=tr(gm?'Show the full guide':'Minimise the guide'); gMin.setAttribute('aria-label',gl); gMin.title=gl;
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===LANG)));
+  stepText(); renderShop();
+  setHover(null);
+}
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{
+  LANG=b.dataset.lang; try{ localStorage.setItem('shed-lang',LANG); }catch(e){}
+  applyLang();
+}));
+applyLang();
 
 // ---------- theme-aware ground ----------
 function syncGround(){
